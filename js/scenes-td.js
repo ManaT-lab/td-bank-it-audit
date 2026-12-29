@@ -74,13 +74,13 @@
       const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": `${d.unmonitoredPct}% of transaction volume unmonitored` }, box);
       const seenW = W * (100 - d.unmonitoredPct) / 100;
       S("text", { x: 0, y: 26, class: "end-name" }, svg).textContent = "Transaction volume, Jan 2018 – Apr 2024";
-      c.seen = S("rect", { x: 0, y: 52, height: 34, width: seenW, fill: L.color("--scenario-b") }, svg);
-      c.unseen = S("rect", { x: seenW + 2, y: 52, height: 34, width: W - seenW - 2, fill: L.color("--scenario-a") }, svg);
+      c.seen = S("rect", { x: 0, y: 46, height: 38, width: seenW, fill: L.color("--scenario-b") }, svg);
+      c.unseen = S("rect", { x: seenW + 2, y: 46, height: 38, width: W - seenW - 2, fill: L.color("--scenario-a") }, svg);
       c.seenW = seenW; c.unseenW = W - seenW - 2;
-      c.seenLab = S("text", { x: 0, y: 132, class: "annot-body" }, svg); c.seenLab.textContent = `${100 - d.unmonitoredPct}% monitored`;
-      c.big = S("text", { x: W, y: 172, "text-anchor": "end", class: "end-value", "data-handoff-source": "unseen", style: "font-size:88px" }, svg);
+      c.seenLab = S("text", { x: 0, y: 124, class: "annot-body" }, svg); c.seenLab.textContent = `${100 - d.unmonitoredPct}% monitored`;
+      c.big = S("text", { x: W, y: 180, "text-anchor": "end", class: "end-value", "data-handoff-source": "unseen", style: "font-size:88px" }, svg);
       c.bigCounter = new L.Counter(c.big, { start: d.unmonitoredPct, format: pct });
-      c.bigLab = S("text", { x: W, y: 206, "text-anchor": "end", class: "annot-body" }, svg); c.bigLab.textContent = "unmonitored";
+      c.bigLab = S("text", { x: W, y: 216, "text-anchor": "end", class: "annot-body" }, svg); c.bigLab.textContent = "unmonitored";
       c.labels = [c.seenLab, c.big, c.bigLab];
     }
     layout();
@@ -182,29 +182,32 @@
     function layout() {
       box.innerHTML = "";
       const [W, H] = size(box);
-      const ax = H - 60;
+      const ax = H - 66;
       const x = d3.scaleLog(d.domain, [0, W]);
       const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": "Amounts on a logarithmic scale" }, box);
       c.axis = S("g", { class: "axes" }, svg);
       S("line", { x1: 0, x2: W, y1: ax, y2: ax, class: "baseline" }, c.axis);
-      [1e4, 1e6, 1e8, 1e10, 1e12, 1e14].forEach((v) => {
+      [1e4, 1e6, 1e8, 1e10, 1e12, 1e14].forEach((v, i) => {
         S("line", { x1: x(v), x2: x(v), y1: ax, y2: ax + 10, class: "baseline" }, c.axis);
-        S("text", { x: x(v), y: ax + 38, "text-anchor": v === 1e14 ? "end" : v === 1e4 ? "start" : "middle", class: "tick" }, c.axis)
+        if (portrait() && i % 2) return;   // narrow axis: label every other step so labels never touch
+        S("text", { x: x(v), y: ax + 44, "text-anchor": v === 1e14 ? "end" : v === 1e4 ? "start" : "middle", class: "tick" }, c.axis)
           .textContent = L.formatMoney(v, { decimals: 0 });
       });
       // Portrait is too narrow for two label rows: give every point its own height.
-      const heights = portrait() ? [ax - 60, ax - 180, ax - 300, ax - 430] : [ax - 70, ax - 190, ax - 70, ax - 190];
+      // Label = name (caps) above a value; the ratio sits under the last value.
+      const heights = portrait() ? [ax - 60, ax - 190, ax - 320, ax - 480] : [ax - 60, ax - 200, ax - 60, ax - 232];
       c.pts = P.map((p, i) => {
         const g = S("g", { class: "mag-pt" }, svg);
         const px = x(p.value), ly = heights[i], anchor = px > W - 260 ? "end" : "start", tx = anchor === "end" ? px - 14 : px + 14;
-        const stem = S("line", { x1: px, x2: px, y1: ax, y2: ly - 34, class: "mag-stem" }, g);
+        const stem = S("line", { x1: px, x2: px, y1: ax, y2: ly - 50, class: "mag-stem" }, g);
         const dot = S("circle", { cx: px, cy: ax, r: 10, class: i === P.length - 1 ? "dot dot--a" : "dot dot--ink" }, g);
-        S("text", { x: tx, y: ly - 18, "text-anchor": anchor, class: "mag-name" }, g).textContent = p.short;
-        S("text", { x: tx, y: ly + 22, "text-anchor": anchor, class: "mag-value" }, g).textContent = money(p.value, p.plus);
+        S("text", { x: tx, y: ly - 24, "text-anchor": anchor, class: "mag-name" }, g).textContent = p.short;
+        S("text", { x: tx, y: ly + 44, "text-anchor": anchor, class: "mag-value" }, g).textContent = money(p.value, p.plus);
         return { g, stem, dot };
       });
       const last = P[P.length - 1], ref = P[1];
-      c.ratio = S("text", { x: x(last.value) - 14, y: heights[3] + 62, "text-anchor": "end", class: "mag-ratio" }, svg);
+      // The ratio reads as a caption of the hero figure above the chart.
+      c.ratio = S("text", { x: 0, y: portrait() ? -34 : -26, class: "mag-ratio" }, svg);
       c.ratio.textContent = `≈${d3.format(",")(Math.round(last.value / ref.value / 1000) * 1000)}× the sum laundered`;
     }
     layout();
@@ -270,11 +273,11 @@
       const [W, H] = size(box);
       // Portrait: names sit above each bar, so the bars get the full width.
       const tall = portrait();
-      const nameW = tall ? 0 : Math.min(430, W * 0.4);
+      const nameW = tall ? 0 : Math.min(610, W * 0.45);
       const x = d3.scaleLinear([0, 3.9e9], [0, W - nameW - 40]);
-      const band = d3.scaleBand(d3.range(A.length), tall ? [70, H - 60] : [0, H - 40]).paddingInner(tall ? 0.55 : 0.42);
-      const nameY = (i) => (tall ? band(i) - 34 : band(i) + band.bandwidth() / 2 - 4);
-      const noteY = (i) => (tall ? band(i) - 10 : band(i) + band.bandwidth() / 2 + 20);
+      const band = d3.scaleBand(d3.range(A.length), tall ? [90, H - 60] : [0, H - 40]).paddingInner(tall ? 0.55 : 0.42);
+      const nameY = (i) => (tall ? band(i) - 42 : band(i) + band.bandwidth() / 2 - 6);
+      const noteY = (i) => (tall ? band(i) - 12 : band(i) + band.bandwidth() / 2 + 26);
       const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": "Penalties by authority" }, box);
       const defs = S("defs", {}, svg);
       const pat = S("pattern", { id: "hatch-fines", width: 9, height: 9, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
@@ -283,6 +286,18 @@
       const g = S("g", { transform: `translate(${nameW},0)` }, svg);
       const stackY = band(1), stackH = band.bandwidth() * 2.2;
       let cum = 0;
+      // Stack labels: try below/above the stack, then further lines above, so none collide.
+      const placed = [], fs = 21, line = 28;
+      const estW = (s) => s.length * fs * 0.72; // caps + .1em tracking
+      const slot = (i, label, x0, x1) => {
+        const pref = i % 2 ? "below" : "above", other = pref === "below" ? "above" : "below";
+        const tries = [[pref, 0], [other, 0], ["above", 1], ["above", 2]];
+        for (const [side, k] of tries) {
+          const hit = placed.some((p) => p.side === side && p.k === k && x0 < p.x1 + 16 && x1 > p.x0 - 16);
+          if (!hit) { placed.push({ side, k, x0, x1 }); return side === "below" ? stackY + stackH + 34 : stackY - 16 - k * line; }
+        }
+        return stackY - 16 - 3 * line;
+      };
       c.rows = A.map((a, i) => {
         const r = {
           a, y: band(i), h: band.bandwidth(), w: x(a.value), sx: x(cum), sy: stackY, sh: stackH,
@@ -292,9 +307,11 @@
           val: S("text", { x: 12, y: band(i) + band.bandwidth() / 2, dy: "0.35em", class: "bar-value" }, g),
         };
         r.name.textContent = a.name; r.note.textContent = a.note; r.val.textContent = L.formatMoney(a.value, { decimals: { bn: 2, m: 1 } });
-        const nearEnd = x(cum) + 200 > x.range()[1]; // keep the last labels inside the chart
-        r.short = S("text", { x: nearEnd ? x(cum + a.value) : x(cum) + 6, y: i % 2 ? stackY + stackH + 26 : stackY - 14, class: "fine-short", "text-anchor": nearEnd ? "end" : "start" }, g);
-        r.short.textContent = `${a.short} ${L.formatMoney(a.value, { decimals: { bn: 2, m: 1 } })}`;
+        const label = `${a.short} ${L.formatMoney(a.value, { decimals: { bn: 2, m: 1 } })}`, w = estW(label);
+        const nearEnd = x(cum) + w > x.range()[1]; // keep the last labels inside the chart
+        const lx0 = nearEnd ? x(cum + a.value) - w : x(cum) + 6;
+        r.short = S("text", { x: nearEnd ? x(cum + a.value) : x(cum) + 6, y: slot(i, label, lx0, lx0 + w), class: "fine-short", "text-anchor": nearEnd ? "end" : "start" }, g);
+        r.short.textContent = label;
         cum += a.value;
         return r;
       });
@@ -302,12 +319,12 @@
       // Headline bar under the stack. The hatched gap is the overlap removed by credits;
       // it is not attributed to any one agency (only the Fed credit is itemised publicly).
       c.over = S("g", {}, g);
-      const hy = stackY + stackH + 52, hh = stackH * 0.55;
+      const hy = stackY + stackH + 66, hh = stackH * 0.55;
       S("rect", { x: 0, y: hy, width: x(d.headline), height: hh, fill: k.ink }, c.over);
       S("text", { x: 14, y: hy + hh / 2, dy: "0.35em", class: "fine-short", style: "fill:#fff" }, c.over).textContent = `Headline penalty ${L.formatMoney(d.headline)}`;
       S("rect", { x: x(d.headline) + 3, y: hy, width: x(sum) - x(d.headline) - 3, height: hh, fill: "url(#hatch-fines)" }, c.over);
       S("line", { x1: x(sum), x2: x(sum), y1: stackY, y2: hy + hh, stroke: k.ink, "stroke-width": 1, "stroke-dasharray": "3 4" }, c.over);
-      const ol = S("text", { x: x(sum), y: hy + hh + 30, "text-anchor": "end", class: "overlap-label" }, c.over);
+      const ol = S("text", { x: x(sum), y: hy + hh + 40, "text-anchor": "end", class: "overlap-label" }, c.over);
       ol.innerHTML = `<tspan class="em">≈${L.formatMoney(sum - d.headline, { decimals: { bn: 2 } })} overlap</tspan> · agencies credit each other’s amounts`;
       c.x = x; c.sum = sum;
     }
@@ -395,7 +412,7 @@
     function layout() {
       rbox.innerHTML = ""; mbox.innerHTML = "";
       const [W, H] = size(rbox);
-      const y = d3.scaleLinear([0, 600e6], [H - 50, 20]);
+      const y = d3.scaleLinear([0, 600e6], [H - 62, 30]);
       const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": "Remediation spend FY2025 and 2026 guidance" }, rbox);
       const defs = S("defs", {}, svg);
       const pat = S("pattern", { id: "hatch-rem", width: 9, height: 9, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
@@ -404,31 +421,31 @@
       c.axis = S("g", { class: "axes" }, svg);
       [0, 200e6, 400e6, 600e6].forEach((v) => {
         S("line", { x1: 0, x2: W, y1: y(v), y2: y(v), class: v ? "grid" : "baseline" }, c.axis);
-        S("text", { x: W, y: y(v) - 8, "text-anchor": "end", class: "tick" }, c.axis).textContent = v ? L.formatMoney(v, { decimals: 0 }) : "0";
+        S("text", { x: W, y: y(v) - 10, "text-anchor": "end", class: "tick" }, c.axis).textContent = v ? L.formatMoney(v, { decimals: 0 }) : "0";
       });
-      const bw = 130, x1 = 30, x2 = 230;
+      const bw = 112, x1 = 6, x2 = 214;
       const [lo, hi] = d.remediation.guide2026;
       c.y = y; c.base = y(0);
       c.b1 = { rect: S("rect", { x: x1, width: bw, y: y(0), height: 0, fill: k.a }, svg), to: d.remediation.fy2025 };
       c.b2 = { rect: S("rect", { x: x2, width: bw, y: y(0), height: 0, fill: k.soft }, svg), to: lo };
       c.range = S("rect", { x: x2, width: bw, y: y(hi), height: y(lo) - y(hi), fill: "url(#hatch-rem)" }, svg);
-      c.v1 = S("text", { x: x1 + bw / 2, y: y(d.remediation.fy2025) - 14, "text-anchor": "middle", class: "bar-value" }, svg);
+      c.v1 = S("text", { x: x1 + bw / 2, y: y(d.remediation.fy2025) - 16, "text-anchor": "middle", class: "bar-value" }, svg);
       c.v1c = new L.Counter(c.v1, { start: 0, format: (v) => L.formatMoney(v, { decimals: 0 }) });
-      c.v2 = S("text", { x: x2 + bw / 2, y: y(hi) - 14, "text-anchor": "middle", class: "bar-value" }, svg);
+      c.v2 = S("text", { x: x2 + bw / 2, y: y(hi) - 16, "text-anchor": "middle", class: "bar-value" }, svg);
       c.v2.textContent = `US$${lo / 1e6}–${hi / 1e6}m`;
-      c.l1 = S("text", { x: x1 + bw / 2, y: H - 20, "text-anchor": "middle", class: "tick tick--strong" }, svg); c.l1.textContent = "FY2025 actual";
-      c.l2 = S("text", { x: x2 + bw / 2, y: H - 20, "text-anchor": "middle", class: "tick tick--strong" }, svg); c.l2.textContent = "2026 guidance";
+      c.l1 = S("text", { x: x1 + bw / 2, y: H - 22, "text-anchor": "middle", class: "tick tick--strong" }, svg); c.l1.textContent = "FY2025 actual";
+      c.l2 = S("text", { x: x2 + bw / 2, y: H - 22, "text-anchor": "middle", class: "tick tick--strong" }, svg); c.l2.textContent = "2026 guidance";
 
       const [MW, MH] = size(mbox);
       const msvg = S("svg", { viewBox: `0 0 ${MW} ${MH}`, width: MW, height: MH, role: "img", "aria-label": "Independent compliance monitor for three years" }, mbox);
-      c.mTitle = S("text", { x: 0, y: 16, class: "end-name" }, msvg); c.mTitle.textContent = "Independent compliance monitor";
+      c.mTitle = S("text", { x: 0, y: 20, class: "end-name" }, msvg); c.mTitle.textContent = "Independent compliance monitor";
       const n = d.monitorYears, gap = 6, w = (MW - gap * (n - 1)) / n;
       c.years = d3.range(n).map((i) => {
-        const r = S("rect", { x: i * (w + gap), y: 34, width: w, height: 34, fill: k.context }, msvg);
-        S("text", { x: i * (w + gap) + 12, y: 57, class: "annot-body", style: "fill:#fff;font-weight:600" }, msvg).textContent = `Year ${i + 1}`;
+        const r = S("rect", { x: i * (w + gap), y: 38, width: w, height: 46, fill: k.context }, msvg);
+        S("text", { x: i * (w + gap) + 14, y: 61, dy: "0.35em", class: "annot-body", style: "fill:#fff;font-weight:600" }, msvg).textContent = `Year ${i + 1}`;
         return r;
       });
-      c.mNote = S("text", { x: 0, y: 100, class: "annot-body" }, msvg); c.mNote.textContent = "Board and regulators receive certifications";
+      c.mNote = S("text", { x: 0, y: 126, class: "annot-body" }, msvg); c.mNote.textContent = "Board and regulators receive certifications";
     }
     layout();
     const grow = (tl, b, pos) => tl.to(b.rect, { attr: { y: c.y(b.to), height: c.base - c.y(b.to) }, duration: L.dur("long"), ease: L.ease.settle }, pos);
@@ -485,15 +502,15 @@
       const [W, H] = size(box);
       // Portrait: each label sits above its bar, so bars use the full width.
       const tall = portrait();
-      const labW = tall ? 0 : Math.min(420, W * 0.42);
-      const x = d3.scaleLinear(d.domain, [labW, W - 130]);
-      const band = d3.scaleBand(d3.range(d.rows.length), [tall ? 90 : 50, H - 10]).paddingInner(tall ? 0.6 : 0.45);
-      const labY = (i) => (tall ? band(i) - 16 : band(i) + band.bandwidth() / 2);
+      const labW = tall ? 0 : Math.min(640, W * 0.47);
+      const x = d3.scaleLinear(d.domain, [labW, W - 190]);
+      const band = d3.scaleBand(d3.range(d.rows.length), [tall ? 100 : 56, H - 10]).paddingInner(tall ? 0.6 : 0.45);
+      const labY = (i) => (tall ? band(i) - 18 : band(i) + band.bandwidth() / 2);
       const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": "Timeline of the TD Bank case, 2014 to 2026" }, box);
       c.axis = S("g", { class: "axes" }, svg);
       for (let yr = 2014; yr <= 2026; yr += tall ? 4 : 2) {
-        S("line", { x1: x(yr), x2: x(yr), y1: 30, y2: H - 10, class: "grid" }, c.axis);
-        S("text", { x: x(yr), y: 18, "text-anchor": "middle", class: "tick" }, c.axis).textContent = yr;
+        S("line", { x1: x(yr), x2: x(yr), y1: 34, y2: H - 10, class: "grid" }, c.axis);
+        S("text", { x: x(yr), y: 22, "text-anchor": "middle", class: "tick" }, c.axis).textContent = yr;
       }
       c.rows = d.rows.map((r, i) => {
         const g = S("g", {}, svg);
@@ -624,9 +641,18 @@
       in: (tl, pos) => tl.fromTo(bars, { "--fill": 0 }, { "--fill": 1, duration: L.dur("long"), ease: L.ease.draw, stagger: 0.12 }, pos),
       out: (tl, pos) => tl.to(bars, { "--fill": 0, duration: L.dur("short") }, pos),
     });
+    // At the verdict the question has been answered: it fades and the verdict takes its place.
+    const question = el.querySelector(".hook-question");
+    const qOut = {
+      at: 2, gap: 0,
+      show() { gsap.set(question, { autoAlpha: 0 }); },
+      hide() { gsap.set(question, { autoAlpha: 1 }); },
+      in(tl, pos) { tl.to(question, { autoAlpha: 0, duration: L.dur("short"), ease: L.ease.exit }, pos); },
+      out(tl, pos) { tl.to(question, { autoAlpha: 1, duration: L.dur("base") }, pos); },
+    };
     return L.stepper([
       ...intro(el), headLine(el, 1, 0, -0.4),
-      optsPart, fillPart,
+      optsPart, qOut, fillPart,
       headLine(el, 2, 3),
     ]);
   });

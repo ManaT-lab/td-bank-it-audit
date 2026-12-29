@@ -330,156 +330,191 @@ em { font-style: italic; }
    Components and tokens come from deck.css / design-tokens.css.
    ===================================================================== */
 
+/* ---------- Reading scale for this deck ---------------------------------
+   Body, labels, annotations, kickers and sources are 1.5× the LEDGER
+   defaults; headings are 1.2×. Hero figures keep their size. Scoped
+   here so the shared tokens (and demo.html) are unchanged.            */
+:root {
+  --t-display: 110px;   /* 92 × 1.2 */
+  --t-headline: 72px;   /* 60 × 1.2 */
+  --t-deck: 51px;       /* 34 × 1.5 */
+  --t-body: 39px;       /* 26 × 1.5 */
+  --t-label: 32px;      /* 21 × 1.5 */
+  --t-kicker: 26px;     /* 17 × 1.5 */
+  --t-source: 22px;     /* 15 × 1.5 */
+}
+.kicker-rail__num { font-size: 36px; }
+.kicker-rail { gap: 22px; }
+.tick { font-size: 24px; }
+.annot-title { font-size: 28px; }
+.annot-body { font-size: 26px; }
+.end-name { font-size: 21px; }
+.bar-value { font-size: 45px; }
+.legend { font-size: 24px; gap: 40px; }
+.legend__item i { width: 20px; height: 20px; }
+.source { max-width: 1240px; line-height: 1.3; }
+
 /* ---------- 1 · Opener ------------------------------------------------- */
-.td-opener .mega-year { top: 128px; left: 92px; font-family: var(--font-display); font-weight: 300; font-size: var(--t-mega);
+.td-opener .mega-year { top: 140px; left: 92px; font-family: var(--font-display); font-weight: 300; font-size: var(--t-mega);
   line-height: .8; letter-spacing: -.045em; color: #DDD4C3; }
-.td-opener .chart--strip { top: 196px; left: 930px; width: 560px; height: 230px; }
-.td-opener .display { top: 452px; left: var(--margin-x); width: 1300px; font-size: 104px; }
-.td-opener .dek { top: 712px; left: var(--margin-x); max-width: 34ch; font-size: 30px; }
-.td-opener .source { left: auto; right: var(--margin-x); }
+.td-opener .chart--strip { top: 152px; left: 930px; width: 560px; height: 230px; }
+.td-opener .display { top: 386px; left: var(--margin-x); width: 1400px; font-size: 125px; }
+.td-opener .dek { top: 664px; left: var(--margin-x); width: 1376px; max-width: none; font-size: 45px; line-height: 1.28; }
+.td-opener .source { bottom: 28px; }
 
 /* ---------- 2 · Coverage (night) ---------------------------------------- */
-.cov-lede { top: 196px; left: var(--margin-x); font-size: 38px; color: var(--ink); }
-.cov-figure { top: 236px; left: 96px; font-family: var(--font-figure); font-weight: 600; font-size: 300px; line-height: 1;
+.cov-lede { top: 150px; left: var(--margin-x); width: 760px; font-size: 57px; line-height: 1.12; color: var(--ink); }
+.cov-figure { top: 272px; left: 96px; font-family: var(--font-figure); font-weight: 600; font-size: 300px; line-height: 1;
   color: var(--scenario-a-night); letter-spacing: -.03em; }
 .cov-figure > span, .mag-figure > span, .after-figure > span, .fines-total__figure > span { display: inline-block; }
-.cov-statement { top: 552px; left: var(--margin-x); width: 600px; font-size: 32px; line-height: 1.28; color: var(--ink-2); }
-.cov-extra { top: 660px; left: var(--margin-x); display: flex; align-items: center; gap: 22px; }
+.cov-statement { top: 582px; left: var(--margin-x); width: 760px; font-size: 48px; line-height: 1.22; color: var(--ink-2); }
+.cov-extra { top: 716px; left: var(--margin-x); display: flex; align-items: center; gap: 24px; }
 .cov-extra__num { font-family: var(--font-figure); font-weight: 600; font-size: 96px; line-height: 1; color: var(--ink); }
-.cov-extra__text { font-family: var(--font-ui); font-size: 19px; line-height: 1.3; color: var(--ink-2); }
-.td-coverage .chart--waffle { top: 120px; left: 870px; width: 600px; height: 600px; }
-.td-coverage .legend { top: 752px; left: 870px; }
+.cov-extra__text { font-family: var(--font-ui); font-size: 28px; line-height: 1.28; color: var(--ink-2); }
+.td-coverage .chart--waffle { top: 120px; left: 920px; width: 568px; height: 568px; }
+.td-coverage .legend { top: 712px; left: 920px; }
 
 /* ---------- 3 · Magnitude ---------------------------------------------- */
-.td-magnitude .headline { top: 140px; left: var(--margin-x); width: 900px; }
-.mag-figure { top: 128px; right: var(--margin-x); font-family: var(--font-figure); font-weight: 600; font-size: 176px; line-height: 1;
-  letter-spacing: -.03em; color: var(--ink); text-align: right; }
-.mag-label { top: 320px; right: var(--margin-x); width: 520px; text-align: right; font-family: var(--font-ui); font-size: 20px; line-height: 1.35; color: var(--ink-2); }
-.td-magnitude .chart--magnitude { top: 430px; left: var(--margin-x); width: 1376px; height: 360px; }
-.mag-name { font-family: var(--font-ui); font-size: 15px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; fill: var(--ink-2); }
-.mag-value { font-family: var(--font-figure); font-size: 40px; font-weight: 600; fill: var(--ink); }
+.td-magnitude .headline { top: 132px; left: var(--margin-x); width: 1000px; }
+.mag-figure { top: 286px; left: 100px; font-family: var(--font-figure); font-weight: 600; font-size: 176px; line-height: 1;
+  letter-spacing: -.03em; color: var(--ink); }
+.mag-label { top: 360px; right: var(--margin-x); width: 560px; text-align: right; font-family: var(--font-ui); font-size: 30px; line-height: 1.3; color: var(--ink-2); }
+.td-magnitude .chart--magnitude { top: 516px; left: var(--margin-x); width: 1376px; height: 290px; }
+.mag-name { font-family: var(--font-ui); font-size: 22px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; fill: var(--ink-2); }
+.mag-value { font-family: var(--font-figure); font-size: 60px; font-weight: 600; fill: var(--ink); }
 .mag-stem { stroke: var(--ink); stroke-width: 1; }
-.mag-ratio { font-family: var(--font-display); font-style: italic; font-size: 26px; fill: var(--scenario-a); }
+.mag-ratio { font-family: var(--font-display); font-style: italic; font-size: 39px; fill: var(--scenario-a); }
 
 /* ---------- 4 · Fines ------------------------------------------------------ */
-.td-fines .headline { top: 140px; left: var(--margin-x); width: 900px; }
+.td-fines .headline { top: 132px; left: var(--margin-x); width: 820px; }
 .fines-total { top: 120px; right: var(--margin-x); text-align: right; }
 .fines-total__figure { margin: 0; font-family: var(--font-figure); font-weight: 600; font-size: 150px; line-height: 1; letter-spacing: -.03em; color: var(--scenario-a); }
-.fines-total__caption { margin: 6px 0 0; font-family: var(--font-ui); font-size: 19px; color: var(--ink-2); }
-.td-fines .chart--fines { top: 360px; left: var(--margin-x); width: 1376px; height: 400px; }
-.fines-note { bottom: 96px; left: var(--margin-x); font-family: var(--font-ui); font-size: 19px; color: var(--ink-2); }
+.fines-total__caption { margin: 8px 0 0; font-family: var(--font-ui); font-size: 28px; color: var(--ink-2); }
+.td-fines .chart--fines { top: 340px; left: var(--margin-x); width: 1376px; height: 420px; }
+.fines-note { bottom: 92px; left: var(--margin-x); font-family: var(--font-ui); font-size: 28px; color: var(--ink-2); }
 .fines-note strong { color: var(--ink); font-weight: 600; }
-.fine-name { font-family: var(--font-ui); font-size: 22px; font-weight: 600; fill: var(--ink); }
-.fine-note { font-family: var(--font-ui); font-size: 16px; fill: var(--ink-2); }
-.fine-short { font-family: var(--font-ui); font-size: 14px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; fill: var(--ink-2); }
-.overlap-label { font-family: var(--font-ui); font-size: 17px; fill: var(--ink); }
+.fine-name { font-family: var(--font-ui); font-size: 33px; font-weight: 600; fill: var(--ink); }
+.fine-note { font-family: var(--font-ui); font-size: 24px; fill: var(--ink-2); }
+.fine-short { font-family: var(--font-ui); font-size: 21px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; fill: var(--ink-2); }
+.overlap-label { font-family: var(--font-ui); font-size: 26px; fill: var(--ink); }
 .overlap-label tspan.em { font-weight: 600; }
 
 /* ---------- 5 · Aftermath ---------------------------------------------- */
-.td-aftermath .headline { top: 140px; left: var(--margin-x); width: 860px; }
-.after-tag { top: 340px; left: var(--margin-x); font-family: var(--font-ui); font-size: 18px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
-.after-figure { top: 372px; left: 100px; font-family: var(--font-figure); font-weight: 600; font-size: 210px; line-height: 1; letter-spacing: -.03em; color: var(--scenario-a); }
-.after-caption { top: 600px; left: var(--margin-x); width: 600px; font-size: 26px; line-height: 1.34; color: var(--ink-2); }
-.after-chart-title { top: 150px; left: 1010px; font-family: var(--font-ui); font-size: 16px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
-.td-aftermath .chart--remediation { top: 190px; left: 1010px; width: 480px; height: 400px; }
-.td-aftermath .chart--monitor { top: 660px; left: 1010px; width: 480px; height: 110px; }
+.td-aftermath .headline { top: 132px; left: var(--margin-x); width: 860px; }
+.after-tag { top: 320px; left: var(--margin-x); font-family: var(--font-ui); font-size: 27px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.after-figure { top: 352px; left: 100px; font-family: var(--font-figure); font-weight: 600; font-size: 210px; line-height: 1; letter-spacing: -.03em; color: var(--scenario-a); }
+.after-caption { top: 572px; left: var(--margin-x); width: 820px; font-size: 39px; line-height: 1.3; color: var(--ink-2); }
+.after-chart-title { top: 132px; left: 1000px; font-family: var(--font-ui); font-size: 24px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.td-aftermath .chart--remediation { top: 180px; left: 1000px; width: 520px; height: 420px; }
+.td-aftermath .chart--monitor { top: 636px; left: 1000px; width: 520px; height: 150px; }
 
 /* ---------- 6 · Timeline ------------------------------------------------- */
-.td-timeline .headline { top: 140px; left: var(--margin-x); width: 1300px; }
-.td-timeline .chart--timeline { top: 270px; left: var(--margin-x); width: 1376px; height: 540px; }
-.tl-label { font-family: var(--font-ui); font-size: 19px; fill: var(--ink); }
-.tl-value { font-family: var(--font-figure); font-size: 26px; font-weight: 600; fill: var(--ink); }
+.td-timeline .headline { top: 132px; left: var(--margin-x); width: 1376px; }
+.td-timeline .chart--timeline { top: 250px; left: var(--margin-x); width: 1376px; height: 560px; }
+.tl-label { font-family: var(--font-ui); font-size: 28px; fill: var(--ink); }
+.tl-value { font-family: var(--font-figure); font-size: 39px; font-weight: 600; fill: var(--ink); }
 .tl-plea { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 5; }
 .fill-a { fill: var(--scenario-a); } .fill-b { fill: var(--scenario-b); } .fill-context { fill: var(--context); } .fill-ink { fill: var(--ink); }
 
 /* ---------- 7 · Root cause chain --------------------------------------- */
-.td-causes .headline { top: 140px; left: var(--margin-x); width: 520px; font-size: 58px; }
-.chain { top: 120px; left: 700px; width: 790px; }
+.td-causes .headline { top: 132px; left: var(--margin-x); width: 500px; font-size: 70px; }
+.chain { top: 104px; left: 640px; width: 850px; }
 .chain__rule { position: absolute; left: 0; top: 18px; bottom: 18px; width: 1px; background: var(--ink); transform-origin: 50% 0; }
-.chain__row { display: grid; grid-template-columns: 230px 1fr; gap: 28px; align-items: start; padding: 0 0 52px 36px; position: relative; }
-.chain__row::before { content: ""; position: absolute; left: -5px; top: 30px; width: 11px; height: 11px; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 50%; }
+.chain__row { display: grid; grid-template-columns: 170px 1fr; gap: 24px; align-items: start; padding: 0 0 26px 34px; position: relative; }
+.chain__row::before { content: ""; position: absolute; left: -6px; top: 26px; width: 13px; height: 13px; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 50%; }
 .chain__row.is-active::before { background: var(--scenario-a); border-color: var(--scenario-a); }
-.chain__fig { margin: 0; font-family: var(--font-figure); font-weight: 600; font-size: 68px; line-height: 1; color: var(--ink-3); transition: color var(--d-base) var(--ease-settle); }
+.chain__fig { margin: 0; font-family: var(--font-figure); font-weight: 600; font-size: 60px; line-height: 1; color: var(--ink-3); transition: color var(--d-base) var(--ease-settle); }
 .chain__row.is-active .chain__fig { color: var(--scenario-a); }
-.chain__title { margin: 6px 0 8px; font-family: var(--font-ui); font-size: 16px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
-.chain__body { margin: 0; font-size: 22px; line-height: 1.36; color: var(--ink-2); }
-.chain__conclusion { top: 520px; left: var(--margin-x); width: 500px; font-size: 24px; line-height: 1.38; color: var(--ink); padding-top: 18px; border-top: 1px solid var(--ink); }
-.chain__conclusion strong { font-family: var(--font-ui); font-size: 15px; letter-spacing: .1em; text-transform: uppercase; display: block; margin-bottom: 8px; color: var(--scenario-a); }
+.chain__title { margin: 4px 0 6px; font-family: var(--font-ui); font-size: 24px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+.chain__body { margin: 0; font-size: 33px; line-height: 1.26; color: var(--ink-2); }
+.chain__conclusion { top: 390px; left: var(--margin-x); width: 480px; font-size: 36px; line-height: 1.3; color: var(--ink); padding-top: 18px; border-top: 1px solid var(--ink); }
+.chain__conclusion strong { font-family: var(--font-ui); font-size: 22px; letter-spacing: .1em; text-transform: uppercase; display: block; margin-bottom: 8px; color: var(--scenario-a); }
+.td-causes .source { max-width: 470px; }
 
-/* ---------- 8 · Audit questions ----------------------------------------- */
-.td-audit .headline { top: 140px; left: var(--margin-x); width: 1100px; }
-.audit { top: 330px; left: var(--margin-x); width: 1376px; }
-.audit__row { display: grid; grid-template-columns: 330px 1fr 260px; gap: 40px; padding: 22px 0; border-top: 1px solid var(--rule); align-items: baseline; }
-.audit__row:last-child { border-bottom: 1px solid var(--rule); }
-.audit__q { margin: 0; font-family: var(--font-display); font-size: 28px; line-height: 1.2; color: var(--ink); }
-.audit__q span { display: block; font-family: var(--font-ui); font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--scenario-b); margin-bottom: 6px; }
-.audit__a { margin: 0; font-size: 24px; line-height: 1.36; color: var(--ink-2); }
-.audit__ref { margin: 0; font-family: var(--font-ui); font-size: 15px; color: var(--ink-3); text-align: right; }
+/* ---------- 8 · Audit questions: four columns ----------------------------- */
+.td-audit .headline { top: 132px; left: var(--margin-x); width: 1400px; white-space: nowrap; }
+.td-audit .headline .line { display: inline-block; vertical-align: top; }
+.td-audit .headline .line + .line { margin-left: .26em; }
+.td-audit .source { bottom: 36px; }
+.audit { top: 246px; left: var(--margin-x); width: 1376px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; }
+.audit__row { display: block; padding-top: 22px; border-top: 2px solid var(--rule); }
+.audit__q { margin: 0 0 14px; font-family: var(--font-display); font-size: 34px; line-height: 1.16; color: var(--ink); }
+.audit__q span { display: block; font-family: var(--font-ui); font-size: 21px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--scenario-b); margin-bottom: 8px; }
+.audit__a { margin: 0; font-size: 36px; line-height: 1.24; color: var(--ink-2); }
+.audit__ref { margin: 14px 0 0; font-family: var(--font-ui); font-size: 22px; line-height: 1.3; color: var(--ink-3); }
 
 /* ---------- 9 · Closing -------------------------------------------------- */
-.trio { top: 170px; left: var(--margin-x); width: 1376px; display: grid; grid-template-columns: repeat(3, 1fr); }
-.trio__col { padding: 0 40px; border-left: 1px solid var(--rule); }
+.trio { top: 150px; left: var(--margin-x); width: 1376px; display: grid; grid-template-columns: repeat(3, 1fr); }
+.trio__col { padding: 0 36px; border-left: 1px solid var(--rule); }
 .trio__col:first-child { padding-left: 0; border-left: 0; }
-.trio__label { margin: 0 0 6px; font-family: var(--font-ui); font-size: 16px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.trio__label { margin: 0 0 6px; font-family: var(--font-ui); font-size: 24px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
 .trio__fig { margin: 0; font-family: var(--font-figure); font-weight: 600; font-size: 132px; line-height: 1.02; letter-spacing: -.03em; color: var(--ink); }
 .trio__fig--a { color: var(--scenario-a); }
-.trio__text { margin: 12px 0 0; font-size: 22px; line-height: 1.38; color: var(--ink-2); max-width: 26ch; }
-.td-closing .closing-line { top: 560px; left: var(--margin-x); width: 1376px; font-size: 64px; line-height: 1.12; }
+.trio__text { margin: 10px 0 0; font-size: 33px; line-height: 1.28; color: var(--ink-2); }
+.td-closing .closing-line { top: 590px; left: var(--margin-x); width: 1400px; font-size: 77px; line-height: 1.08; }
 
 /* ---------- 10 · Hook → CISA (night) ------------------------------------ */
-.td-hook .hook-question { top: 128px; left: var(--margin-x); width: 1376px; font-size: 76px; line-height: 1.1; }
-.hook-options { top: 356px; left: var(--margin-x); width: 1376px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px; }
-.hook-opt { position: relative; padding-top: 22px; }
+/* The question fills the top; at the verdict step it gives way to the verdict
+   and the closing line, which take its place. The answers stay below. */
+.td-hook .hook-question { top: 120px; left: var(--margin-x); width: 1400px; font-size: 91px; line-height: 1.04; }
+.hook-options { top: 432px; left: var(--margin-x); width: 1376px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px; }
+.hook-opt { position: relative; padding-top: 18px; display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; }
 .hook-opt__bar { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--rule); }
 .hook-opt__bar::after { content: ""; position: absolute; inset: 0; background: var(--scenario-a-night); transform: scaleX(var(--fill, 0)); transform-origin: 0 50%; }
-.hook-opt__letter { margin: 0; font-family: var(--font-figure); font-weight: 600; font-size: 72px; line-height: 1; color: var(--ink); }
-.hook-opt__domain { margin: 10px 0 10px; font-family: var(--font-ui); font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--scenario-b-night); }
-.hook-opt__body { margin: 0; font-size: 21px; line-height: 1.36; color: var(--ink-2); }
-.hook-verdict { top: 668px; padding-top: 18px; border-top: 1px solid var(--rule); left: var(--margin-x); width: 1376px; font-family: var(--font-display); font-size: 30px; color: var(--ink); }
+.hook-opt__letter { margin: 0; font-family: var(--font-figure); font-weight: 600; font-size: 64px; line-height: 1; color: var(--ink); }
+.hook-opt__domain { margin: 0; font-family: var(--font-ui); font-size: 21px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; line-height: 1.22; color: var(--scenario-b-night); }
+.hook-opt__body { grid-column: 1 / -1; margin: 12px 0 0; font-size: 31px; line-height: 1.26; color: var(--ink-2); }
+.hook-verdict { top: 128px; left: var(--margin-x); width: 1376px; font-family: var(--font-display); font-size: 45px; line-height: 1.2; color: var(--ink); }
 .hook-verdict strong { color: var(--scenario-a-night); font-weight: 600; }
-.td-hook .hook-close { top: 748px; left: var(--margin-x); width: 1376px; font-size: 52px; line-height: 1.1; }
+.td-hook .hook-close { top: 268px; left: var(--margin-x); width: 1400px; font-size: 62px; line-height: 1.06; }
 
 /* ---------- Portrait (900×1600) ------------------------------------------ */
+.is-portrait .headline { font-size: 65px; }
+.is-portrait .source { max-width: 772px; }
 .is-portrait .td-opener .mega-year { top: 150px; left: 50px; font-size: 260px; }
-.is-portrait .td-opener .chart--strip { top: 470px; left: 64px; width: 772px; }
-.is-portrait .td-opener .display { top: 780px; width: 780px; font-size: 84px; }
-.is-portrait .td-opener .dek { top: 1190px; max-width: 760px; }
+.is-portrait .td-opener .chart--strip { top: 440px; left: 64px; width: 772px; }
+.is-portrait .td-opener .display { top: 740px; width: 780px; font-size: 101px; }
+.is-portrait .td-opener .dek { top: 1200px; width: 772px; font-size: 40px; }
+.is-portrait .cov-lede { width: 772px; }
+.is-portrait .cov-statement { width: 772px; }
+.is-portrait .td-coverage .chart--waffle { top: 860px; left: 64px; width: 560px; height: 560px; }
+.is-portrait .td-coverage .legend { top: 1450px; left: 64px; }
 .is-portrait .td-magnitude .headline, .is-portrait .td-fines .headline,
-.is-portrait .td-aftermath .headline, .is-portrait .td-audit .headline { width: 780px; }
-.is-portrait .td-opener .source { left: var(--margin-x); right: auto; }
-.is-portrait .cov-statement { width: 760px; }
-.is-portrait .td-coverage .chart--waffle { top: 800px; left: 64px; width: 600px; }
-.is-portrait .td-coverage .legend { top: 1430px; left: 64px; }
-.is-portrait .mag-figure { top: 360px; left: var(--margin-x); right: auto; text-align: left; font-size: 150px; }
-.is-portrait .mag-label { top: 540px; left: var(--margin-x); right: auto; text-align: left; width: 760px; }
-.is-portrait .td-magnitude .chart--magnitude { top: 700px; width: 772px; height: 520px; }
-.is-portrait .fines-total { top: 360px; left: var(--margin-x); right: auto; text-align: left; }
-.is-portrait .td-fines .chart--fines { top: 620px; width: 772px; height: 640px; }
-.is-portrait .after-figure { font-size: 170px; }
-.is-portrait .after-caption { width: 760px; }
+.is-portrait .td-aftermath .headline, .is-portrait .td-audit .headline,
+.is-portrait .td-timeline .headline, .is-portrait .td-causes .headline { width: 772px; }
+.is-portrait .td-audit .headline { white-space: normal; }
+.is-portrait .td-audit .headline .line { display: block; }
+.is-portrait .td-audit .headline .line + .line { margin-left: 0; }
+.is-portrait .mag-figure { top: 340px; left: var(--margin-x); font-size: 150px; }
+.is-portrait .mag-label { top: 520px; left: var(--margin-x); right: auto; text-align: left; width: 772px; }
+.is-portrait .td-magnitude .chart--magnitude { top: 720px; width: 772px; height: 640px; }
+.is-portrait .fines-total { top: 340px; left: var(--margin-x); right: auto; text-align: left; }
+.is-portrait .td-fines .chart--fines { top: 600px; width: 772px; height: 700px; }
+.is-portrait .fines-note { bottom: 190px; width: 772px; }
+.is-portrait .after-tag { top: 330px; }
+.is-portrait .after-figure { top: 362px; font-size: 170px; }
+.is-portrait .after-caption { top: 552px; width: 772px; }
 .is-portrait .after-chart-title { top: 860px; left: var(--margin-x); }
-.is-portrait .td-aftermath .chart--remediation { top: 900px; left: var(--margin-x); width: 772px; height: 360px; }
+.is-portrait .td-aftermath .chart--remediation { top: 900px; left: var(--margin-x); width: 772px; height: 380px; }
 .is-portrait .td-aftermath .chart--monitor { top: 1320px; left: var(--margin-x); width: 772px; }
-.is-portrait .td-timeline .headline { width: 780px; }
-.is-portrait .td-timeline .chart--timeline { top: 380px; width: 772px; height: 1000px; }
-.is-portrait .td-causes .headline { width: 780px; }
-.is-portrait .chain { top: 400px; left: var(--margin-x); width: 772px; }
-.is-portrait .chain__row { grid-template-columns: 200px 1fr; gap: 20px; }
-.is-portrait .chain__fig { font-size: 52px; }
-.is-portrait .chain__conclusion { top: 1290px; width: 760px; }
-.is-portrait .audit { top: 400px; width: 772px; }
-.is-portrait .audit__row { grid-template-columns: 1fr; gap: 10px; }
-.is-portrait .audit__ref { text-align: left; }
-.is-portrait .trio { top: 160px; width: 772px; grid-template-columns: 1fr; gap: 36px; }
+.is-portrait .td-timeline .chart--timeline { top: 330px; width: 772px; height: 1100px; }
+.is-portrait .td-causes .headline { font-size: 65px; }
+.is-portrait .chain { top: 340px; left: var(--margin-x); width: 772px; }
+.is-portrait .chain__row { grid-template-columns: 150px 1fr; gap: 18px; }
+.is-portrait .chain__fig { font-size: 48px; }
+.is-portrait .chain__conclusion { top: 1260px; width: 772px; }
+.is-portrait .td-causes .source { max-width: 772px; }
+.is-portrait .audit { top: 330px; width: 772px; grid-template-columns: 1fr 1fr; gap: 30px 32px; }
+.is-portrait .trio { top: 150px; width: 772px; grid-template-columns: 1fr; gap: 30px; }
 .is-portrait .trio__col { padding: 0; border: 0; }
-.is-portrait .td-closing .closing-line { top: 1180px; width: 780px; font-size: 52px; }
-.is-portrait .td-hook .hook-question { width: 780px; font-size: 60px; }
-.is-portrait .hook-options { top: 430px; width: 772px; grid-template-columns: 1fr; gap: 26px; }
-.is-portrait .hook-opt { display: grid; grid-template-columns: 70px 1fr; column-gap: 20px; }
+.is-portrait .td-closing .closing-line { top: 1170px; width: 772px; font-size: 62px; }
+.is-portrait .td-hook .hook-question { width: 772px; font-size: 72px; }
+.is-portrait .hook-options { top: 560px; width: 772px; grid-template-columns: 1fr; gap: 20px; }
+.is-portrait .hook-opt { grid-template-columns: 64px 1fr; column-gap: 18px; align-items: start; }
 .is-portrait .hook-opt__letter { grid-row: span 2; font-size: 56px; }
-.is-portrait .hook-opt__domain { margin-top: 0; }
-.is-portrait .hook-verdict { top: 1170px; width: 772px; }
-.is-portrait .td-hook .hook-close { top: 1310px; width: 772px; font-size: 46px; }
+.is-portrait .hook-opt__body { grid-column: 2; margin-top: 6px; }
+.is-portrait .hook-verdict { top: 128px; width: 772px; }
+.is-portrait .td-hook .hook-close { top: 330px; width: 772px; font-size: 55px; }
 
 </style>
 </head>
@@ -1260,13 +1295,13 @@ window.DECK_DATA = {
       const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": `${d.unmonitoredPct}% of transaction volume unmonitored` }, box);
       const seenW = W * (100 - d.unmonitoredPct) / 100;
       S("text", { x: 0, y: 26, class: "end-name" }, svg).textContent = "Transaction volume, Jan 2018 – Apr 2024";
-      c.seen = S("rect", { x: 0, y: 52, height: 34, width: seenW, fill: L.color("--scenario-b") }, svg);
-      c.unseen = S("rect", { x: seenW + 2, y: 52, height: 34, width: W - seenW - 2, fill: L.color("--scenario-a") }, svg);
+      c.seen = S("rect", { x: 0, y: 46, height: 38, width: seenW, fill: L.color("--scenario-b") }, svg);
+      c.unseen = S("rect", { x: seenW + 2, y: 46, height: 38, width: W - seenW - 2, fill: L.color("--scenario-a") }, svg);
       c.seenW = seenW; c.unseenW = W - seenW - 2;
-      c.seenLab = S("text", { x: 0, y: 132, class: "annot-body" }, svg); c.seenLab.textContent = `${100 - d.unmonitoredPct}% monitored`;
-      c.big = S("text", { x: W, y: 172, "text-anchor": "end", class: "end-value", "data-handoff-source": "unseen", style: "font-size:88px" }, svg);
+      c.seenLab = S("text", { x: 0, y: 124, class: "annot-body" }, svg); c.seenLab.textContent = `${100 - d.unmonitoredPct}% monitored`;
+      c.big = S("text", { x: W, y: 180, "text-anchor": "end", class: "end-value", "data-handoff-source": "unseen", style: "font-size:88px" }, svg);
       c.bigCounter = new L.Counter(c.big, { start: d.unmonitoredPct, format: pct });
-      c.bigLab = S("text", { x: W, y: 206, "text-anchor": "end", class: "annot-body" }, svg); c.bigLab.textContent = "unmonitored";
+      c.bigLab = S("text", { x: W, y: 216, "text-anchor": "end", class: "annot-body" }, svg); c.bigLab.textContent = "unmonitored";
       c.labels = [c.seenLab, c.big, c.bigLab];
     }
     layout();
@@ -1368,29 +1403,32 @@ window.DECK_DATA = {
     function layout() {
       box.innerHTML = "";
       const [W, H] = size(box);
-      const ax = H - 60;
+      const ax = H - 66;
       const x = d3.scaleLog(d.domain, [0, W]);
       const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": "Amounts on a logarithmic scale" }, box);
       c.axis = S("g", { class: "axes" }, svg);
       S("line", { x1: 0, x2: W, y1: ax, y2: ax, class: "baseline" }, c.axis);
-      [1e4, 1e6, 1e8, 1e10, 1e12, 1e14].forEach((v) => {
+      [1e4, 1e6, 1e8, 1e10, 1e12, 1e14].forEach((v, i) => {
         S("line", { x1: x(v), x2: x(v), y1: ax, y2: ax + 10, class: "baseline" }, c.axis);
-        S("text", { x: x(v), y: ax + 38, "text-anchor": v === 1e14 ? "end" : v === 1e4 ? "start" : "middle", class: "tick" }, c.axis)
+        if (portrait() && i % 2) return;   // narrow axis: label every other step so labels never touch
+        S("text", { x: x(v), y: ax + 44, "text-anchor": v === 1e14 ? "end" : v === 1e4 ? "start" : "middle", class: "tick" }, c.axis)
           .textContent = L.formatMoney(v, { decimals: 0 });
       });
       // Portrait is too narrow for two label rows: give every point its own height.
-      const heights = portrait() ? [ax - 60, ax - 180, ax - 300, ax - 430] : [ax - 70, ax - 190, ax - 70, ax - 190];
+      // Label = name (caps) above a value; the ratio sits under the last value.
+      const heights = portrait() ? [ax - 60, ax - 190, ax - 320, ax - 480] : [ax - 60, ax - 200, ax - 60, ax - 232];
       c.pts = P.map((p, i) => {
         const g = S("g", { class: "mag-pt" }, svg);
         const px = x(p.value), ly = heights[i], anchor = px > W - 260 ? "end" : "start", tx = anchor === "end" ? px - 14 : px + 14;
-        const stem = S("line", { x1: px, x2: px, y1: ax, y2: ly - 34, class: "mag-stem" }, g);
+        const stem = S("line", { x1: px, x2: px, y1: ax, y2: ly - 50, class: "mag-stem" }, g);
         const dot = S("circle", { cx: px, cy: ax, r: 10, class: i === P.length - 1 ? "dot dot--a" : "dot dot--ink" }, g);
-        S("text", { x: tx, y: ly - 18, "text-anchor": anchor, class: "mag-name" }, g).textContent = p.short;
-        S("text", { x: tx, y: ly + 22, "text-anchor": anchor, class: "mag-value" }, g).textContent = money(p.value, p.plus);
+        S("text", { x: tx, y: ly - 24, "text-anchor": anchor, class: "mag-name" }, g).textContent = p.short;
+        S("text", { x: tx, y: ly + 44, "text-anchor": anchor, class: "mag-value" }, g).textContent = money(p.value, p.plus);
         return { g, stem, dot };
       });
       const last = P[P.length - 1], ref = P[1];
-      c.ratio = S("text", { x: x(last.value) - 14, y: heights[3] + 62, "text-anchor": "end", class: "mag-ratio" }, svg);
+      // The ratio reads as a caption of the hero figure above the chart.
+      c.ratio = S("text", { x: 0, y: portrait() ? -34 : -26, class: "mag-ratio" }, svg);
       c.ratio.textContent = `≈${d3.format(",")(Math.round(last.value / ref.value / 1000) * 1000)}× the sum laundered`;
     }
     layout();
@@ -1456,11 +1494,11 @@ window.DECK_DATA = {
       const [W, H] = size(box);
       // Portrait: names sit above each bar, so the bars get the full width.
       const tall = portrait();
-      const nameW = tall ? 0 : Math.min(430, W * 0.4);
+      const nameW = tall ? 0 : Math.min(610, W * 0.45);
       const x = d3.scaleLinear([0, 3.9e9], [0, W - nameW - 40]);
-      const band = d3.scaleBand(d3.range(A.length), tall ? [70, H - 60] : [0, H - 40]).paddingInner(tall ? 0.55 : 0.42);
-      const nameY = (i) => (tall ? band(i) - 34 : band(i) + band.bandwidth() / 2 - 4);
-      const noteY = (i) => (tall ? band(i) - 10 : band(i) + band.bandwidth() / 2 + 20);
+      const band = d3.scaleBand(d3.range(A.length), tall ? [90, H - 60] : [0, H - 40]).paddingInner(tall ? 0.55 : 0.42);
+      const nameY = (i) => (tall ? band(i) - 42 : band(i) + band.bandwidth() / 2 - 6);
+      const noteY = (i) => (tall ? band(i) - 12 : band(i) + band.bandwidth() / 2 + 26);
       const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": "Penalties by authority" }, box);
       const defs = S("defs", {}, svg);
       const pat = S("pattern", { id: "hatch-fines", width: 9, height: 9, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
@@ -1469,6 +1507,18 @@ window.DECK_DATA = {
       const g = S("g", { transform: `translate(${nameW},0)` }, svg);
       const stackY = band(1), stackH = band.bandwidth() * 2.2;
       let cum = 0;
+      // Stack labels: try below/above the stack, then further lines above, so none collide.
+      const placed = [], fs = 21, line = 28;
+      const estW = (s) => s.length * fs * 0.72; // caps + .1em tracking
+      const slot = (i, label, x0, x1) => {
+        const pref = i % 2 ? "below" : "above", other = pref === "below" ? "above" : "below";
+        const tries = [[pref, 0], [other, 0], ["above", 1], ["above", 2]];
+        for (const [side, k] of tries) {
+          const hit = placed.some((p) => p.side === side && p.k === k && x0 < p.x1 + 16 && x1 > p.x0 - 16);
+          if (!hit) { placed.push({ side, k, x0, x1 }); return side === "below" ? stackY + stackH + 34 : stackY - 16 - k * line; }
+        }
+        return stackY - 16 - 3 * line;
+      };
       c.rows = A.map((a, i) => {
         const r = {
           a, y: band(i), h: band.bandwidth(), w: x(a.value), sx: x(cum), sy: stackY, sh: stackH,
@@ -1478,9 +1528,11 @@ window.DECK_DATA = {
           val: S("text", { x: 12, y: band(i) + band.bandwidth() / 2, dy: "0.35em", class: "bar-value" }, g),
         };
         r.name.textContent = a.name; r.note.textContent = a.note; r.val.textContent = L.formatMoney(a.value, { decimals: { bn: 2, m: 1 } });
-        const nearEnd = x(cum) + 200 > x.range()[1]; // keep the last labels inside the chart
-        r.short = S("text", { x: nearEnd ? x(cum + a.value) : x(cum) + 6, y: i % 2 ? stackY + stackH + 26 : stackY - 14, class: "fine-short", "text-anchor": nearEnd ? "end" : "start" }, g);
-        r.short.textContent = `${a.short} ${L.formatMoney(a.value, { decimals: { bn: 2, m: 1 } })}`;
+        const label = `${a.short} ${L.formatMoney(a.value, { decimals: { bn: 2, m: 1 } })}`, w = estW(label);
+        const nearEnd = x(cum) + w > x.range()[1]; // keep the last labels inside the chart
+        const lx0 = nearEnd ? x(cum + a.value) - w : x(cum) + 6;
+        r.short = S("text", { x: nearEnd ? x(cum + a.value) : x(cum) + 6, y: slot(i, label, lx0, lx0 + w), class: "fine-short", "text-anchor": nearEnd ? "end" : "start" }, g);
+        r.short.textContent = label;
         cum += a.value;
         return r;
       });
@@ -1488,12 +1540,12 @@ window.DECK_DATA = {
       // Headline bar under the stack. The hatched gap is the overlap removed by credits;
       // it is not attributed to any one agency (only the Fed credit is itemised publicly).
       c.over = S("g", {}, g);
-      const hy = stackY + stackH + 52, hh = stackH * 0.55;
+      const hy = stackY + stackH + 66, hh = stackH * 0.55;
       S("rect", { x: 0, y: hy, width: x(d.headline), height: hh, fill: k.ink }, c.over);
       S("text", { x: 14, y: hy + hh / 2, dy: "0.35em", class: "fine-short", style: "fill:#fff" }, c.over).textContent = `Headline penalty ${L.formatMoney(d.headline)}`;
       S("rect", { x: x(d.headline) + 3, y: hy, width: x(sum) - x(d.headline) - 3, height: hh, fill: "url(#hatch-fines)" }, c.over);
       S("line", { x1: x(sum), x2: x(sum), y1: stackY, y2: hy + hh, stroke: k.ink, "stroke-width": 1, "stroke-dasharray": "3 4" }, c.over);
-      const ol = S("text", { x: x(sum), y: hy + hh + 30, "text-anchor": "end", class: "overlap-label" }, c.over);
+      const ol = S("text", { x: x(sum), y: hy + hh + 40, "text-anchor": "end", class: "overlap-label" }, c.over);
       ol.innerHTML = `<tspan class="em">≈${L.formatMoney(sum - d.headline, { decimals: { bn: 2 } })} overlap</tspan> · agencies credit each other’s amounts`;
       c.x = x; c.sum = sum;
     }
@@ -1581,7 +1633,7 @@ window.DECK_DATA = {
     function layout() {
       rbox.innerHTML = ""; mbox.innerHTML = "";
       const [W, H] = size(rbox);
-      const y = d3.scaleLinear([0, 600e6], [H - 50, 20]);
+      const y = d3.scaleLinear([0, 600e6], [H - 62, 30]);
       const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": "Remediation spend FY2025 and 2026 guidance" }, rbox);
       const defs = S("defs", {}, svg);
       const pat = S("pattern", { id: "hatch-rem", width: 9, height: 9, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
@@ -1590,31 +1642,31 @@ window.DECK_DATA = {
       c.axis = S("g", { class: "axes" }, svg);
       [0, 200e6, 400e6, 600e6].forEach((v) => {
         S("line", { x1: 0, x2: W, y1: y(v), y2: y(v), class: v ? "grid" : "baseline" }, c.axis);
-        S("text", { x: W, y: y(v) - 8, "text-anchor": "end", class: "tick" }, c.axis).textContent = v ? L.formatMoney(v, { decimals: 0 }) : "0";
+        S("text", { x: W, y: y(v) - 10, "text-anchor": "end", class: "tick" }, c.axis).textContent = v ? L.formatMoney(v, { decimals: 0 }) : "0";
       });
-      const bw = 130, x1 = 30, x2 = 230;
+      const bw = 112, x1 = 6, x2 = 214;
       const [lo, hi] = d.remediation.guide2026;
       c.y = y; c.base = y(0);
       c.b1 = { rect: S("rect", { x: x1, width: bw, y: y(0), height: 0, fill: k.a }, svg), to: d.remediation.fy2025 };
       c.b2 = { rect: S("rect", { x: x2, width: bw, y: y(0), height: 0, fill: k.soft }, svg), to: lo };
       c.range = S("rect", { x: x2, width: bw, y: y(hi), height: y(lo) - y(hi), fill: "url(#hatch-rem)" }, svg);
-      c.v1 = S("text", { x: x1 + bw / 2, y: y(d.remediation.fy2025) - 14, "text-anchor": "middle", class: "bar-value" }, svg);
+      c.v1 = S("text", { x: x1 + bw / 2, y: y(d.remediation.fy2025) - 16, "text-anchor": "middle", class: "bar-value" }, svg);
       c.v1c = new L.Counter(c.v1, { start: 0, format: (v) => L.formatMoney(v, { decimals: 0 }) });
-      c.v2 = S("text", { x: x2 + bw / 2, y: y(hi) - 14, "text-anchor": "middle", class: "bar-value" }, svg);
+      c.v2 = S("text", { x: x2 + bw / 2, y: y(hi) - 16, "text-anchor": "middle", class: "bar-value" }, svg);
       c.v2.textContent = `US$${lo / 1e6}–${hi / 1e6}m`;
-      c.l1 = S("text", { x: x1 + bw / 2, y: H - 20, "text-anchor": "middle", class: "tick tick--strong" }, svg); c.l1.textContent = "FY2025 actual";
-      c.l2 = S("text", { x: x2 + bw / 2, y: H - 20, "text-anchor": "middle", class: "tick tick--strong" }, svg); c.l2.textContent = "2026 guidance";
+      c.l1 = S("text", { x: x1 + bw / 2, y: H - 22, "text-anchor": "middle", class: "tick tick--strong" }, svg); c.l1.textContent = "FY2025 actual";
+      c.l2 = S("text", { x: x2 + bw / 2, y: H - 22, "text-anchor": "middle", class: "tick tick--strong" }, svg); c.l2.textContent = "2026 guidance";
 
       const [MW, MH] = size(mbox);
       const msvg = S("svg", { viewBox: `0 0 ${MW} ${MH}`, width: MW, height: MH, role: "img", "aria-label": "Independent compliance monitor for three years" }, mbox);
-      c.mTitle = S("text", { x: 0, y: 16, class: "end-name" }, msvg); c.mTitle.textContent = "Independent compliance monitor";
+      c.mTitle = S("text", { x: 0, y: 20, class: "end-name" }, msvg); c.mTitle.textContent = "Independent compliance monitor";
       const n = d.monitorYears, gap = 6, w = (MW - gap * (n - 1)) / n;
       c.years = d3.range(n).map((i) => {
-        const r = S("rect", { x: i * (w + gap), y: 34, width: w, height: 34, fill: k.context }, msvg);
-        S("text", { x: i * (w + gap) + 12, y: 57, class: "annot-body", style: "fill:#fff;font-weight:600" }, msvg).textContent = `Year ${i + 1}`;
+        const r = S("rect", { x: i * (w + gap), y: 38, width: w, height: 46, fill: k.context }, msvg);
+        S("text", { x: i * (w + gap) + 14, y: 61, dy: "0.35em", class: "annot-body", style: "fill:#fff;font-weight:600" }, msvg).textContent = `Year ${i + 1}`;
         return r;
       });
-      c.mNote = S("text", { x: 0, y: 100, class: "annot-body" }, msvg); c.mNote.textContent = "Board and regulators receive certifications";
+      c.mNote = S("text", { x: 0, y: 126, class: "annot-body" }, msvg); c.mNote.textContent = "Board and regulators receive certifications";
     }
     layout();
     const grow = (tl, b, pos) => tl.to(b.rect, { attr: { y: c.y(b.to), height: c.base - c.y(b.to) }, duration: L.dur("long"), ease: L.ease.settle }, pos);
@@ -1671,15 +1723,15 @@ window.DECK_DATA = {
       const [W, H] = size(box);
       // Portrait: each label sits above its bar, so bars use the full width.
       const tall = portrait();
-      const labW = tall ? 0 : Math.min(420, W * 0.42);
-      const x = d3.scaleLinear(d.domain, [labW, W - 130]);
-      const band = d3.scaleBand(d3.range(d.rows.length), [tall ? 90 : 50, H - 10]).paddingInner(tall ? 0.6 : 0.45);
-      const labY = (i) => (tall ? band(i) - 16 : band(i) + band.bandwidth() / 2);
+      const labW = tall ? 0 : Math.min(640, W * 0.47);
+      const x = d3.scaleLinear(d.domain, [labW, W - 190]);
+      const band = d3.scaleBand(d3.range(d.rows.length), [tall ? 100 : 56, H - 10]).paddingInner(tall ? 0.6 : 0.45);
+      const labY = (i) => (tall ? band(i) - 18 : band(i) + band.bandwidth() / 2);
       const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": "Timeline of the TD Bank case, 2014 to 2026" }, box);
       c.axis = S("g", { class: "axes" }, svg);
       for (let yr = 2014; yr <= 2026; yr += tall ? 4 : 2) {
-        S("line", { x1: x(yr), x2: x(yr), y1: 30, y2: H - 10, class: "grid" }, c.axis);
-        S("text", { x: x(yr), y: 18, "text-anchor": "middle", class: "tick" }, c.axis).textContent = yr;
+        S("line", { x1: x(yr), x2: x(yr), y1: 34, y2: H - 10, class: "grid" }, c.axis);
+        S("text", { x: x(yr), y: 22, "text-anchor": "middle", class: "tick" }, c.axis).textContent = yr;
       }
       c.rows = d.rows.map((r, i) => {
         const g = S("g", {}, svg);
@@ -1810,9 +1862,18 @@ window.DECK_DATA = {
       in: (tl, pos) => tl.fromTo(bars, { "--fill": 0 }, { "--fill": 1, duration: L.dur("long"), ease: L.ease.draw, stagger: 0.12 }, pos),
       out: (tl, pos) => tl.to(bars, { "--fill": 0, duration: L.dur("short") }, pos),
     });
+    // At the verdict the question has been answered: it fades and the verdict takes its place.
+    const question = el.querySelector(".hook-question");
+    const qOut = {
+      at: 2, gap: 0,
+      show() { gsap.set(question, { autoAlpha: 0 }); },
+      hide() { gsap.set(question, { autoAlpha: 1 }); },
+      in(tl, pos) { tl.to(question, { autoAlpha: 0, duration: L.dur("short"), ease: L.ease.exit }, pos); },
+      out(tl, pos) { tl.to(question, { autoAlpha: 1, duration: L.dur("base") }, pos); },
+    };
     return L.stepper([
       ...intro(el), headLine(el, 1, 0, -0.4),
-      optsPart, fillPart,
+      optsPart, qOut, fillPart,
       headLine(el, 2, 3),
     ]);
   });
