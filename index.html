@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The IT Audit Files — The TD Bank Case</title>
+  <link rel="stylesheet" href="vendor/reveal.css">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="css/deck.css">
+  <link rel="stylesheet" href="css/td-bank.css">
+</head>
+<body data-deck="td-bank">
+<div class="reveal">
+  <div class="slides">
+
+    <!-- 1 · OPENER ----------------------------------------------------------->
+    <section data-scene="td-opener" class="scene td-opener" aria-label="The IT Audit Files: the TD Bank case">
+      <div class="kicker-rail"><span class="kicker-rail__num">IT</span><span class="kicker-rail__rule"></span><span class="kicker">The IT Audit Files · Case study</span></div>
+      <div class="mega-year" aria-hidden="true"><span data-count="year">2024</span></div>
+      <div class="chart chart--strip" data-chart="strip"></div>
+      <h1 class="display">
+        <span class="line"><span>The bank that could not</span></span>
+        <span class="line"><span>see <em class="accent marker">most</em> of its money.</span></span>
+      </h1>
+      <p class="dek">In October 2024 TD Bank pleaded guilty to US money-laundering charges. Its monitoring missed most of its activity, and known weaknesses went unfixed for about a decade.</p>
+      <p class="source">Sources: US Department of Justice, 10 Oct 2024 · OCC · TD Bank Group Form 6-K</p>
+    </section>
+
+    <!-- 2 · COVERAGE (night) -------------------------------------------------->
+    <section data-scene="td-coverage" class="scene td-coverage is-night" data-background-color="#1D1B19" aria-label="92% of transaction volume unmonitored">
+      <div class="kicker-rail"><span class="kicker-rail__num">01</span><span class="kicker-rail__rule"></span><span class="kicker">Monitoring coverage · Jan 2018 – Apr 2024</span></div>
+      <p class="cov-lede">Of all transaction volume at TD Bank,</p>
+      <p class="cov-figure"><span data-count="pct" data-handoff-target="unseen">92%</span></p>
+      <p class="cov-statement">went unmonitored for more than six years.</p>
+      <p class="cov-extra"><span class="cov-extra__num" data-count="usd">US$18.3tn</span><span class="cov-extra__text">of activity that no<br>monitoring system saw</span></p>
+      <div class="chart chart--waffle" data-chart="waffle"></div>
+      <ul class="legend">
+        <li class="legend__item legend__item--a"><i></i>Unmonitored</li>
+        <li class="legend__item legend__item--b"><i></i>Monitored</li>
+      </ul>
+      <p class="source">Each square is 1% of transaction volume · Source: US Department of Justice, 10 Oct 2024</p>
+      <span class="fragment step" aria-hidden="true"></span>
+      <aside class="notes">About 92% of transaction volume, roughly US$18.3 trillion, went unmonitored from January 2018 to April 2024.</aside>
+    </section>
+
+    <!-- 3 · MAGNITUDE ------------------------------------------------------>
+    <section data-scene="td-magnitude" class="scene td-magnitude" aria-label="Orders of magnitude">
+      <div class="kicker-rail"><span class="kicker-rail__num">02</span><span class="kicker-rail__rule"></span><span class="kicker">Orders of magnitude · US$, log scale</span></div>
+      <h2 class="headline">
+        <span class="line"><span>The crimes were large.</span></span>
+        <span class="line"><span>The blind spot was <em class="marker">larger.</em></span></span>
+      </h2>
+      <p class="mag-figure"><span data-count="mag">US$57k+</span></p>
+      <p class="mag-label">Gift cards given to bank employees by one network</p>
+      <div class="chart chart--magnitude" data-chart="magnitude"></div>
+      <p class="source">Each step on the scale is ×100 · Source: US Department of Justice, 10 Oct 2024</p>
+      <span class="fragment step" aria-hidden="true"></span>
+      <span class="fragment step" aria-hidden="true"></span>
+      <span class="fragment step" aria-hidden="true"></span>
+      <aside class="notes">US$57k+ in gift cards to staff; US$670m+ laundered by three networks 2019–2023; US$5bn+ moved after the bank decided to close accounts; US$18.3tn unmonitored.</aside>
+    </section>
+
+    <!-- 4 · FINES ----------------------------------------------------------->
+    <section data-scene="td-fines" class="scene td-fines" aria-label="The fines: about US$3.09 billion">
+      <div class="kicker-rail"><span class="kicker-rail__num">03</span><span class="kicker-rail__rule"></span><span class="kicker">Penalties announced 10 Oct 2024</span></div>
+      <h2 class="headline">
+        <span class="line"><span>Four authorities.</span></span>
+        <span class="line"><span>One <em class="marker">record</em> penalty.</span></span>
+      </h2>
+      <div class="fines-total">
+        <p class="fines-total__figure"><span data-count="total">US$3.76bn</span></p>
+        <p class="fines-total__caption">Sum of the four actions</p>
+      </div>
+      <div class="chart chart--fines" data-chart="fines"></div>
+      <p class="fines-note">TD had already set aside <strong>US$3.05bn</strong> before the settlement was announced.</p>
+      <p class="source">Sources: DOJ press release, 10 Oct 2024 · OCC news release 2024-116 · TD Bank Group Form 6-K</p>
+      <span class="fragment step" aria-hidden="true"></span>
+      <span class="fragment step" aria-hidden="true"></span>
+      <aside class="notes">DOJ US$1.89bn (US$452.4m forfeiture + US$1.43bn criminal fine), FinCEN US$1.3bn, OCC US$450m, Federal Reserve US$123.5m. The rows overlap through credits, so the headline is about US$3.09bn, the largest Bank Secrecy Act penalty ever.</aside>
+    </section>
+
+    <!-- 5 · AFTERMATH -------------------------------------------------------->
+    <section data-scene="td-aftermath" class="scene td-aftermath" aria-label="The fine was only part of the bill">
+      <div class="kicker-rail"><span class="kicker-rail__num">04</span><span class="kicker-rail__rule"></span><span class="kicker">After the penalty</span></div>
+      <h2 class="headline">
+        <span class="line"><span>The fine was paid once.</span></span>
+        <span class="line"><span>The <em class="marker">limits</em> stay.</span></span>
+      </h2>
+      <p class="after-tag">OCC asset cap</p>
+      <p class="after-figure"><span data-count="cap">US$434bn</span></p>
+      <p class="after-caption">TD’s US retail banks are frozen at their 30 Sep 2024 size. New products, services and branches need approval. The cap has no fixed end date.</p>
+      <p class="after-chart-title">US AML remediation spend</p>
+      <div class="chart chart--remediation" data-chart="remediation"></div>
+      <div class="chart chart--monitor" data-chart="monitor"></div>
+      <p class="source">Sources: TD Bank Group Form 6-K · CTV News on TD FY2025 results · DOJ press release</p>
+      <span class="fragment step" aria-hidden="true"></span>
+      <span class="fragment step" aria-hidden="true"></span>
+      <aside class="notes">Asset cap at US$434bn; remediation about US$561m in FY2025 and guidance of US$350–400m for 2026; an independent compliance monitor for three years.</aside>
+    </section>
+
+    <!-- 6 · TIMELINE ---------------------------------------------------------->
+    <section data-scene="td-timeline" class="scene td-timeline" aria-label="Timeline 2014 to 2026">
+      <div class="kicker-rail"><span class="kicker-rail__num">05</span><span class="kicker-rail__rule"></span><span class="kicker">Timeline, 2014 – 2026</span></div>
+      <h2 class="headline">
+        <span class="line"><span>The warnings ran for a <em class="marker">decade.</em></span></span>
+      </h2>
+      <div class="chart chart--timeline" data-chart="timeline"></div>
+      <p class="source">Dates as publicly reported by the DOJ and OCC; bars are approximate to the year</p>
+      <span class="fragment step" aria-hidden="true"></span>
+      <span class="fragment step" aria-hidden="true"></span>
+      <span class="fragment step" aria-hidden="true"></span>
+    </section>
+
+    <!-- 7 · ROOT CAUSE ------------------------------------------------------->
+    <section data-scene="td-causes" class="scene td-causes" aria-label="Root cause: a chain of choices">
+      <div class="kicker-rail"><span class="kicker-rail__num">06</span><span class="kicker-rail__rule"></span><span class="kicker">Root cause</span></div>
+      <h2 class="headline">
+        <span class="line"><span>Not one fault.</span></span>
+        <span class="line"><span>A chain of <em class="marker">choices.</em></span></span>
+      </h2>
+      <div class="chain">
+        <span class="chain__rule"></span>
+        <div class="chain__row"><p class="chain__fig">Flat</p><div><p class="chain__title">1 · Governance and culture</p><p class="chain__body">A “flat cost paradigm” held the AML budget still while risk and profit grew. Projects were postponed or cancelled.</p></div></div>
+        <div class="chain__row"><p class="chain__fig">0</p><div><p class="chain__title">2 · Monitoring coverage</p><p class="chain__body">New monitoring scenarios added between 2014 and 2022. Zelle launched without proper coverage.</p></div></div>
+        <div class="chain__row"><p class="chain__fig">US$5bn+</p><div><p class="chain__title">3 · Known issues not fixed</p><p class="chain__body">Moved through accounts after the bank decided to close them. Findings were raised but not closed.</p></div></div>
+        <div class="chain__row"><p class="chain__fig">5</p><div><p class="chain__title">4 · People and training</p><p class="chain__body">Store employees conspired with one network. Another handed staff gift cards worth over US$57,000.</p></div></div>
+      </div>
+      <p class="chain__conclusion"><strong>Auditor’s conclusion:</strong> a chain of governance choices, static monitoring, and findings that were never escalated or closed.</p>
+      <p class="source">Sources: DOJ press release, 10 Oct 2024 · OCC news release 2024-116</p>
+      <span class="fragment step" aria-hidden="true"></span>
+      <span class="fragment step" aria-hidden="true"></span>
+      <span class="fragment step" aria-hidden="true"></span>
+      <span class="fragment step" aria-hidden="true"></span>
+    </section>
+
+    <!-- 8 · AUDIT QUESTIONS -------------------------------------------------->
+    <section data-scene="td-audit" class="scene td-audit" aria-label="The four audit questions applied to TD Bank">
+      <div class="kicker-rail"><span class="kicker-rail__num">07</span><span class="kicker-rail__rule"></span><span class="kicker">Thinking like an auditor</span></div>
+      <h2 class="headline">
+        <span class="line"><span>Four questions.</span></span>
+        <span class="line"><span>TD Bank in one line each.</span></span>
+      </h2>
+      <div class="audit">
+        <div class="audit__row"><p class="audit__q"><span>Risk</span>What could go wrong?</p><p class="audit__a">Illicit funds move through products and channels the monitoring system cannot see.</p><p class="audit__ref">AML regulation</p></div>
+        <div class="audit__row"><p class="audit__q"><span>Control</span>What should prevent it?</p><p class="audit__a">Monitoring that covers every product, updated as products change, run by a funded and trained AML team.</p><p class="audit__ref">COBIT · internal policy</p></div>
+        <div class="audit__row"><p class="audit__q"><span>Evidence</span>How do I know it works?</p><p class="audit__a">Coverage reconciliations, scenario change logs, staffing and budget records, a tracker of findings to closure.</p><p class="audit__ref">ITAF · CISA</p></div>
+        <div class="audit__row"><p class="audit__q"><span>Improvement</span>What should change?</p><p class="audit__a">Fund the programme, add coverage before launching products, and escalate repeat findings to the Board.</p><p class="audit__ref">Bank Secrecy Act · OCC · FinCEN</p></div>
+      </div>
+      <p class="source">References: ISACA ITAF · COBIT · CISA · ISO/IEC 27001 · NIST CSF. Not all are mandatory for every bank.</p>
+      <span class="fragment step" aria-hidden="true"></span>
+      <span class="fragment step" aria-hidden="true"></span>
+      <span class="fragment step" aria-hidden="true"></span>
+    </section>
+
+    <!-- 9 · CLOSING -------------------------------------------------------------->
+    <section data-scene="td-closing" class="scene td-closing" aria-label="What TD Bank teaches an IT auditor">
+      <div class="kicker-rail"><span class="kicker-rail__num">08</span><span class="kicker-rail__rule"></span><span class="kicker">What TD Bank teaches an IT auditor</span></div>
+      <div class="trio">
+        <div class="trio__col"><p class="trio__label">The cost</p><p class="trio__fig trio__fig--a"><span data-count="t0">US$3.09bn</span></p><p class="trio__text">Record Bank Secrecy Act penalty, plus a US$434bn asset cap and a three-year monitor.</p></div>
+        <div class="trio__col"><p class="trio__label">The gap</p><p class="trio__fig trio__fig--a"><span data-count="t1">92%</span></p><p class="trio__text">Share of transaction volume that went unmonitored for over six years.</p></div>
+        <div class="trio__col"><p class="trio__label">The warning</p><p class="trio__fig"><span data-count="t2">≈10 yrs</span></p><p class="trio__text">Regulators and internal audit raised concerns. The bank did not act appropriately.</p></div>
+      </div>
+      <h2 class="display closing-line">
+        <span class="line"><span>TD Bank did not lack warnings. It lacked</span></span>
+        <span class="line"><span>coverage, ownership and <em class="marker">follow-through.</em></span></span>
+      </h2>
+      <p class="source">Sources: US Department of Justice · OCC · FinCEN · Federal Reserve · TD Bank Group</p>
+      <span class="fragment step" aria-hidden="true"></span>
+    </section>
+
+    <!-- 10 · HOOK → CISA ------------------------------------------------------->
+    <section data-scene="td-hook" class="scene td-hook is-night" data-background-color="#1D1B19" aria-label="Your turn: which control would you test first?">
+      <div class="kicker-rail"><span class="kicker-rail__num">09</span><span class="kicker-rail__rule"></span><span class="kicker">Over to you · CISA session</span></div>
+      <h2 class="display hook-question">
+        <span class="line"><span>It is 2014. You are TD Bank’s IT auditor.</span></span>
+        <span class="line"><span>Which control do you test <em class="marker">first?</em></span></span>
+      </h2>
+      <div class="hook-options">
+        <div class="hook-opt"><span class="hook-opt__bar"></span><p class="hook-opt__letter">A</p><p class="hook-opt__domain">Domain 1 · Auditing process</p><p class="hook-opt__body">Follow-up: were internal audit and regulator findings tracked to closure?</p></div>
+        <div class="hook-opt"><span class="hook-opt__bar"></span><p class="hook-opt__letter">B</p><p class="hook-opt__domain">Domain 2 · Governance of IT</p><p class="hook-opt__body">Funding: did the AML budget grow with risk, or stay under a “flat cost paradigm”?</p></div>
+        <div class="hook-opt"><span class="hook-opt__bar"></span><p class="hook-opt__letter">C</p><p class="hook-opt__domain">Domain 3 · Acquisition &amp; implementation</p><p class="hook-opt__body">Launch gates: did new products such as Zelle go live with monitoring in place?</p></div>
+        <div class="hook-opt"><span class="hook-opt__bar"></span><p class="hook-opt__letter">D</p><p class="hook-opt__domain">Domain 4 · Operations &amp; resilience</p><p class="hook-opt__body">Coverage: does every transaction feed the monitoring system? At TD, 92% did not.</p></div>
+        <div class="hook-opt"><span class="hook-opt__bar"></span><p class="hook-opt__letter">E</p><p class="hook-opt__domain">Domain 5 · Protection of assets</p><p class="hook-opt__body">Insiders: could store staff be bribed into opening accounts for launderers?</p></div>
+      </div>
+      <p class="hook-verdict">There is no wrong letter. The case gives evidence in <strong>all five</strong> CISA domains.</p>
+      <p class="display hook-close">
+        <span class="line"><span>Keep your answer. Today we test it, <em class="marker">domain by domain.</em></span></span>
+      </p>
+      <p class="source">Domains: ISACA CISA job practice · Case facts: DOJ, OCC, FinCEN releases, Oct 2024</p>
+      <span class="fragment step" aria-hidden="true"></span>
+      <span class="fragment step" aria-hidden="true"></span>
+      <span class="fragment step" aria-hidden="true"></span>
+    </section>
+
+  </div>
+</div>
+
+<div class="reading-rail" aria-hidden="true"><span></span></div>
+
+<script src="vendor/reveal.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/countUp.umd.js"></script>
+<script src="data/td-bank.js"></script>
+<script src="js/ledger-core.js"></script>
+<script src="js/ledger-stepper.js"></script>
+<script src="js/scenes-td.js"></script>
+<script src="js/deck.js"></script>
+</body>
+</html>

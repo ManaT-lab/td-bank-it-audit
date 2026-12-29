@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two futures for the harvest — LEDGER demo</title>
+  <link rel="stylesheet" href="vendor/reveal.css">
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="css/deck.css">
+</head>
+<body data-deck="deck-data">
+<div class="reveal">
+  <div class="slides">
+
+    <!-- 1 · OPENER — chapter introduction ------------------------------------>
+    <section data-scene="opener" class="scene scene--opener" aria-label="Opener: the same fields, two harvests">
+      <div class="kicker-rail"><span class="kicker-rail__num">01</span><span class="kicker-rail__rule"></span><span class="kicker">Two futures</span></div>
+      <div class="mega-year" aria-hidden="true"><span data-count="year">2050</span></div>
+      <div class="chart chart--fork" data-chart="fork"></div>
+      <h1 class="display">
+        <span class="line"><span>The same fields,</span></span>
+        <span class="line"><span><em class="accent marker">two</em> harvests.</span></span>
+      </h1>
+      <p class="dek">How choices made this decade shape what a maize-growing region can harvest by 2050.</p>
+      <p class="source">Illustrative data for design demonstration · not real measurements</p>
+    </section>
+
+    <!-- 2 · TREND — progressive line draw, annotation, branching -------------->
+    <section data-scene="trend" class="scene scene--trend" aria-label="Trend: yields climbed, then the paths split">
+      <div class="kicker-rail"><span class="kicker-rail__num">02</span><span class="kicker-rail__rule"></span><span class="kicker">Maize yield index · 2024 = 100</span></div>
+      <h2 class="headline">
+        <span class="line"><span>Yields climbed for two decades.</span></span>
+        <span class="line"><span>Then the paths <em class="marker">split.</em></span></span>
+      </h2>
+      <div class="chart chart--trend" data-chart="trend"></div>
+      <p class="source">Illustrative data · Projections are scenario sketches, not forecasts</p>
+      <span class="fragment step" aria-hidden="true"></span>
+      <span class="fragment step" aria-hidden="true"></span>
+      <span class="fragment step" aria-hidden="true"></span>
+      <aside class="notes">Step 1: drought year 2015 (−12%). Step 2: business as usual falls to 82 (−18%). Step 3: with adaptation, 106 (+6%).</aside>
+    </section>
+
+    <!-- 3 · HERO — hand-off from the chart, number morph -------------------->
+    <section data-scene="hero" class="scene scene--hero" aria-label="Hero number: change in maize yield by 2050">
+      <div class="kicker-rail"><span class="kicker-rail__num">03</span><span class="kicker-rail__rule"></span><span class="kicker">Change in average maize yield, 2024 → 2050</span></div>
+      <p class="scenario-tag"><span class="scenario-tag__swatch"></span><span class="scenario-tag__text">Business as usual</span></p>
+      <p class="hero-figure"><span data-count="hero" data-handoff-target="yield-a">−18%</span></p>
+      <p class="hero-caption">Hotter nights and erratic rains cut yields by almost a fifth.</p>
+      <div class="chart chart--ruler" data-chart="ruler"></div>
+      <p class="source">Illustrative data for design demonstration</p>
+      <span class="fragment step" aria-hidden="true"></span>
+      <aside class="notes">Business as usual −18%. With adaptation +6%. Gap: 24 points.</aside>
+    </section>
+
+    <!-- 4 · BARS — grow, morph, re-sort ------------------------------------>
+    <section data-scene="bars" class="scene scene--bars" aria-label="Bars: yield change by crop under two scenarios">
+      <div class="kicker-rail"><span class="kicker-rail__num">04</span><span class="kicker-rail__rule"></span><span class="kicker">Change in yield by 2050, %</span></div>
+      <h2 class="headline">
+        <span class="line"><span>Every crop loses ground —</span></span>
+        <span class="line"><span>unless farms <em class="marker">adapt.</em></span></span>
+      </h2>
+      <div class="toggle" aria-hidden="true">
+        <span class="toggle__item is-active" data-key="a">Business as usual</span>
+        <span class="toggle__item" data-key="b">With adaptation</span>
+      </div>
+      <div class="chart chart--bars" data-chart="bars"></div>
+      <p class="source">Illustrative data · Thin marks show the business-as-usual value after the switch</p>
+      <span class="fragment step" aria-hidden="true"></span>
+      <span class="fragment step" aria-hidden="true"></span>
+      <aside class="notes">BAU: Maize −18, Beans −22, Rice −9, Cassava −4, Coffee −26, Vegetables −12. Adaptation: +6, −4, +3, +9, −11, +2.</aside>
+    </section>
+
+    <!-- 5 · WAFFLE — the dark climax ---------------------------------------->
+    <section data-scene="waffle" class="scene scene--waffle is-night" data-background-color="#1D1B19" aria-label="Waffle: of every 100 farms">
+      <div class="kicker-rail"><span class="kicker-rail__num">05</span><span class="kicker-rail__rule"></span><span class="kicker">Household income risk</span></div>
+      <p class="waffle-lede">Of every 100 smallholder farms,</p>
+      <p class="waffle-figure"><span data-count="farms">64</span></p>
+      <p class="waffle-statement">lose more than a tenth of their income by 2050</p>
+      <p class="waffle-protected"><span class="waffle-protected__num" data-count="protected">41</span><span class="waffle-protected__text">are protected<br>by adaptation</span></p>
+      <div class="chart chart--waffle" data-chart="waffle"></div>
+      <ul class="legend">
+        <li class="legend__item legend__item--a"><i></i>Loses &gt;10% of income</li>
+        <li class="legend__item legend__item--b"><i></i>Protected by adaptation</li>
+        <li class="legend__item legend__item--empty"><i></i>Not at risk</li>
+      </ul>
+      <p class="source">Illustrative data · Each square is one farm</p>
+      <span class="fragment step" aria-hidden="true"></span>
+      <aside class="notes">64 of 100 farms at risk under business as usual; adaptation protects 41, leaving 23.</aside>
+    </section>
+
+  </div>
+</div>
+
+<div class="reading-rail" aria-hidden="true"><span></span></div>
+
+<script src="vendor/reveal.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/countUp.umd.js"></script>
+<script src="data/deck-data.js"></script>
+<script src="js/ledger-core.js"></script>
+<script src="js/ledger-stepper.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/deck.js"></script>
+</body>
+</html>

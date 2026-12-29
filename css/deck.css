@@ -1,0 +1,181 @@
+/* =====================================================================
+   LEDGER component styles. Values come from design-tokens.css.
+   Stage = 1600×900 (landscape) or 900×1600 (.is-portrait). Reveal scales it.
+   ===================================================================== */
+
+html, body { background: var(--paper); }
+.reveal { font-family: var(--font-body); color: var(--ink); font-size: var(--t-body); }
+.reveal-viewport { background: var(--paper); }
+.reveal ::selection { background: var(--marker); }
+
+/* ---------- Slide frame ------------------------------------------------ */
+.reveal .slides { text-align: left; }
+.reveal .slides section.scene {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  padding: 0; box-sizing: border-box;
+}
+.reveal .slides section.scene > * { position: absolute; margin: 0; }
+/* Print-pdf wraps every slide in .pdf-page: pin the stage size explicitly. */
+.reveal .slides .pdf-page > section.scene { width: var(--stage-w) !important; height: var(--stage-h) !important; left: 0 !important; top: 0 !important; }
+.reveal .fragment.step { position: absolute; width: 0; height: 0; overflow: hidden; opacity: 0 !important; pointer-events: none; }
+.reveal .slides section .fragment.step.visible { opacity: 0 !important; }
+
+/* ---------- Type primitives ------------------------------------------- */
+.kicker-rail { top: var(--margin-y); left: var(--margin-x); display: flex; align-items: center; gap: 18px; }
+.kicker-rail__num { font-family: var(--font-figure); font-weight: 600; font-size: 26px; letter-spacing: .02em; color: var(--ink); }
+.kicker-rail__rule { display: block; width: 56px; height: 1px; background: var(--ink); transform-origin: 0 50%; }
+.kicker { font-family: var(--font-ui); font-size: var(--t-kicker); font-weight: 600; letter-spacing: var(--track-kicker); text-transform: uppercase; color: var(--ink-2); }
+
+.display, .headline { font-family: var(--font-display); font-weight: 500; color: var(--ink); text-wrap: balance; }
+.display  { font-size: var(--t-display); line-height: var(--lh-head); letter-spacing: -.018em; }
+.headline { font-size: var(--t-headline); line-height: 1.08; letter-spacing: -.012em; }
+.line { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+.line > span { display: inline-block; will-change: transform; }
+em { font-style: italic; }
+.accent { color: var(--scenario-a); }
+
+/* Highlighter swipe behind a key word: animated via background-size. */
+.marker {
+  background-image: linear-gradient(transparent 58%, var(--marker-soft) 58%, var(--marker-soft) 94%, transparent 94%);
+  background-repeat: no-repeat; background-size: 100% 100%; padding: 0 .06em; margin: 0 -.06em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
+.dek { font-family: var(--font-body); font-size: var(--t-deck); line-height: 1.32; color: var(--ink-2); max-width: 30ch; }
+.source { bottom: 48px; left: var(--margin-x); font-family: var(--font-ui); font-size: var(--t-source); color: var(--ink-3); letter-spacing: .01em; }
+
+/* ---------- Chart primitives (SVG) ------------------------------------ */
+.chart svg { display: block; overflow: visible; }
+.ln { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.ln--thick { stroke-width: 3.5; }
+.ln--ink { stroke: var(--ink); }
+.ln--a { stroke: var(--scenario-a); }
+.ln--b { stroke: var(--scenario-b); }
+.dot { stroke: var(--paper); stroke-width: 3; }
+.dot--ink { fill: var(--ink); }
+.dot--a { fill: var(--scenario-a); }
+.dot--b { fill: var(--scenario-b); }
+.stroke-a { stroke: var(--scenario-a); stroke-width: 3; }
+.stroke-b { stroke: var(--scenario-b); stroke-width: 3; }
+.grid { stroke: var(--rule); stroke-width: 1; }
+.grid--ref { stroke: var(--baseline); stroke-dasharray: 2 5; }
+.baseline { stroke: var(--baseline); stroke-width: 1.5; }
+.today { stroke: var(--baseline); stroke-width: 1; stroke-dasharray: 3 5; }
+.zone { fill: var(--ink); fill-opacity: .035; }
+.tick { font-family: var(--font-ui); font-size: 16px; fill: var(--ink-3); font-variant-numeric: tabular-nums; }
+.tick--strong { fill: var(--ink); font-weight: 600; }
+.ring { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.leader { fill: none; stroke: var(--ink); stroke-width: 1; }
+.annot-title { font-family: var(--font-ui); font-size: 19px; font-weight: 600; fill: var(--ink); }
+.annot-body { font-family: var(--font-ui); font-size: 17px; fill: var(--ink-2); }
+.gap-fill { fill: var(--scenario-b); fill-opacity: .1; }
+.end-name { font-family: var(--font-ui); font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; fill: var(--ink-2); }
+.end-value { font-family: var(--font-figure); font-size: 54px; font-weight: 600; fill: var(--ink); letter-spacing: var(--track-figure); }
+.ruler-value { font-family: var(--font-figure); font-size: 40px; font-weight: 600; fill: var(--ink); }
+.bracket { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.gap-value { font-family: var(--font-figure); font-size: 84px; font-weight: 600; fill: var(--ink); }
+.row-name { font-family: var(--font-ui); font-size: 22px; font-weight: 500; fill: var(--ink); }
+.bar { shape-rendering: crispEdges; }
+.bar-value { font-family: var(--font-figure); font-size: 30px; font-weight: 600; fill: var(--ink); }
+.ghost-tick { stroke: var(--scenario-a); stroke-width: 3; stroke-opacity: .75; }
+.cell { rx: 1.5; }
+
+/* ======================================================================
+   1 · OPENER
+   ====================================================================== */
+.scene--opener .mega-year {
+  top: 128px; left: 92px; font-family: var(--font-display); font-weight: 300; font-size: var(--t-mega);
+  line-height: .8; letter-spacing: -.045em; color: #DDD4C3; font-variant-numeric: lining-nums;
+}
+.scene--opener .chart--fork { top: 196px; left: 930px; width: 560px; height: 360px; }
+.scene--opener .display { top: 446px; left: var(--margin-x); width: 940px; font-size: 112px; }
+.scene--opener .dek { top: 712px; left: var(--margin-x); }
+.scene--opener .source { left: auto; right: var(--margin-x); }
+
+/* ======================================================================
+   2 · TREND
+   ====================================================================== */
+.scene--trend .headline { top: 140px; left: var(--margin-x); width: 1200px; }
+.scene--trend .chart--trend { top: 318px; left: var(--margin-x); width: 1376px; height: 500px; }
+
+/* ======================================================================
+   3 · HERO
+   ====================================================================== */
+.scenario-tag { top: 190px; left: var(--margin-x); display: flex; align-items: center; gap: 14px;
+  font-family: var(--font-ui); font-size: 20px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+.scenario-tag__swatch { width: 16px; height: 16px; background: var(--scenario-a); }
+.scenario-tag__text { display: inline-block; }
+.hero-figure { top: 214px; left: 96px; font-family: var(--font-figure); font-weight: 600; font-size: 330px; line-height: 1;
+  letter-spacing: -.035em; color: var(--scenario-a); white-space: nowrap; }
+.hero-figure > span { display: inline-block; }
+.hero-caption { top: 598px; left: var(--margin-x); width: 640px; font-size: 32px; line-height: 1.3; color: var(--ink-2); }
+.scene--hero .chart--ruler { top: 108px; left: 1030px; width: 460px; height: 700px; }
+
+/* ======================================================================
+   4 · BARS
+   ====================================================================== */
+.scene--bars .headline { top: 140px; left: var(--margin-x); width: 1000px; }
+.toggle { top: 236px; right: var(--margin-x); display: flex; gap: 34px; font-family: var(--font-ui); font-size: 18px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.toggle__item { color: var(--ink-3); padding-bottom: 8px; background: linear-gradient(currentColor, currentColor) 0 100% / 0% 2px no-repeat;
+  transition: color var(--d-base) var(--ease-settle), background-size var(--d-base) var(--ease-settle); }
+.toggle__item.is-active { background-size: 100% 2px; }
+.toggle__item[data-key="a"].is-active { color: var(--scenario-a); }
+.toggle__item[data-key="b"].is-active { color: var(--scenario-b); }
+.scene--bars .chart--bars { top: 330px; left: var(--margin-x); width: 1376px; height: 480px; }
+
+/* ======================================================================
+   5 · WAFFLE (night surface)
+   ====================================================================== */
+.is-night { --ink: var(--ink-on-night); --ink-2: var(--ink-2-on-night); --ink-3: var(--ink-2-on-night); --rule: var(--rule-on-night);
+  --paper: var(--night); --marker-soft: rgba(239, 203, 106, .35); color: var(--ink); }
+.waffle-lede { top: 196px; left: var(--margin-x); font-size: 38px; color: var(--ink); }
+.waffle-figure { top: 236px; left: 96px; font-family: var(--font-figure); font-weight: 600; font-size: 300px; line-height: 1; color: var(--scenario-a-night); letter-spacing: -.03em; }
+.waffle-statement { top: 552px; left: var(--margin-x); width: 560px; font-size: 32px; line-height: 1.28; color: var(--ink-2); }
+.waffle-protected { top: 680px; left: var(--margin-x); display: flex; align-items: center; gap: 20px; }
+.waffle-protected__num { font-family: var(--font-figure); font-weight: 600; font-size: 96px; line-height: 1; color: var(--scenario-b-night); }
+.waffle-protected__text { font-family: var(--font-ui); font-size: 19px; line-height: 1.3; color: var(--ink-2); }
+.scene--waffle .chart--waffle { top: 120px; left: 870px; width: 600px; height: 600px; }
+.legend { top: 752px; left: 870px; display: flex; gap: 32px; list-style: none; padding: 0;
+  font-family: var(--font-ui); font-size: 16px; color: var(--ink-2); }
+.legend__item { display: flex; align-items: center; gap: 10px; }
+.legend__item i { width: 14px; height: 14px; display: inline-block; }
+.legend__item--a i { background: var(--scenario-a-night); }
+.legend__item--b i { background: var(--scenario-b-night); }
+.legend__item--empty i { background: var(--rule-on-night); }
+
+/* ---------- Reveal chrome, restyled to recede ------------------------- */
+.reveal .progress { height: 3px; color: var(--ink); background: transparent; }
+.reveal .slide-number { background: transparent; color: var(--ink-3); font-family: var(--font-figure); font-size: 18px; right: 28px; bottom: 22px; letter-spacing: .06em; }
+.reading-rail { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 40; display: none; }
+.reading-rail span { display: block; height: 100%; background: var(--scenario-a); transform-origin: 0 50%; transform: scaleX(0); }
+.is-reading .reading-rail { display: block; }
+.load-error { position: fixed; inset: 40px; font: 20px/1.4 var(--font-ui); color: var(--scenario-a); z-index: 99; }
+
+/* ======================================================================
+   Portrait stage (900×1600): same components, stacked composition
+   ====================================================================== */
+.is-portrait { --margin-x: 64px; --margin-y: 72px; }
+.is-portrait .scene--opener .mega-year { top: 150px; left: 50px; font-size: 260px; }
+.is-portrait .scene--opener .chart--fork { top: 470px; left: 64px; width: 772px; height: 380px; }
+.is-portrait .scene--opener .display { top: 920px; width: 780px; font-size: 96px; }
+.is-portrait .scene--opener .dek { top: 1190px; }
+.is-portrait .scene--opener .source { left: var(--margin-x); right: auto; }
+.is-portrait .headline { font-size: 54px; }
+.is-portrait .scene--trend .headline, .is-portrait .scene--bars .headline { top: 140px; width: 780px; }
+.is-portrait .scene--trend .chart--trend { top: 470px; width: 772px; height: 860px; }
+.is-portrait .scene--hero .hero-figure { top: 260px; left: 50px; font-size: 280px; }
+.is-portrait .scene--hero .hero-caption { top: 590px; width: 760px; }
+.is-portrait .scene--hero .chart--ruler { top: 780px; left: 64px; width: 772px; height: 660px; }
+.is-portrait .toggle { top: 400px; left: var(--margin-x); right: auto; }
+.is-portrait .scene--bars .chart--bars { top: 500px; width: 772px; height: 860px; }
+.is-portrait .waffle-figure { top: 240px; }
+.is-portrait .waffle-statement { top: 560px; width: 760px; }
+.is-portrait .waffle-protected { top: 680px; }
+.is-portrait .scene--waffle .chart--waffle { top: 830px; left: 64px; width: 600px; }
+.is-portrait .legend { top: 1460px; left: 64px; }
+
+/* ---------- Print / PDF: final states, no chrome ----------------------- */
+@media print {
+  .reveal .progress, .reveal .slide-number, .reading-rail { display: none !important; }
+  .marker { background-size: 100% 100% !important; }
+}
