@@ -56,6 +56,25 @@
 
   Ledger.mount(Reveal, data);
 
+  /* Vertical swipes. Reveal only maps swipe up/down to vertical sub-slides, which this
+     deck has none of, so on a phone swiping up did nothing. Swipe up = next step,
+     swipe down = previous. Horizontal swipes stay with Reveal. */
+  if (!Reveal.isScrollView()) {
+    let sx = 0, sy = 0, tracking = false;
+    const viewport = document.querySelector(".reveal");
+    viewport.addEventListener("touchstart", (e) => {
+      tracking = e.touches.length === 1;
+      if (tracking) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
+    }, { passive: true });
+    viewport.addEventListener("touchend", (e) => {
+      if (!tracking) return;
+      tracking = false;
+      const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dy) < 40 || Math.abs(dy) <= Math.abs(dx)) return;
+      dy < 0 ? Reveal.next() : Reveal.prev();
+    }, { passive: true });
+  }
+
   /* Portrait <-> landscape: swap the stage, rebuild charts at the current step. */
   let wasPortrait = isPortrait();
   addEventListener("resize", () => {

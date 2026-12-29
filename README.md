@@ -10,7 +10,7 @@ An interactive editorial deck of 10 slides on the 2024 TD Bank anti-money-launde
 
 | Action | Key / gesture |
 |---|---|
-| Next / previous step | → ← (or swipe on a phone) |
+| Next / previous step | → ← on a keyboard. On a phone: swipe up or left for next, down or right for previous |
 | Fullscreen | F |
 | Reading view (one long scroll) | R, or add `?view=scroll` to the address |
 | No motion | add `?reduced` to the address (it also follows your system setting) |
